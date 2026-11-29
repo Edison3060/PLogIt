@@ -1526,3 +1526,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → IN REVIEW.** Reconcile host trust verification and production sign-off. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-205).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `b578b3fb7634bf53740ff14a08c7d7cd2abbdcbb`. Continue with JR-206.
+
+### 2026-11-29T02:01:37.118Z | Session 21 | JR-206
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Inventory reverse proxy topology and migration evidence. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-206).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `1c71ffe6226f169d129823ec62d29ea6d9a92dc0`. Continue with JR-207.

@@ -31,3 +31,9 @@ Ran `python3 docs/junior-execution/fixtures/session21_ssh.py negative /path/to/d
 **IN REVIEW** · Reconcile host trust verification and production sign-off
 
 Re-ran positive and negative fixture cases on Phase 10's unchanged deployment source. Match succeeded. Missing, malformed and valid-looking mismatch were denied at their respective gates. The exercised code and pinned client are listed in JR-201 and JR-203. The non-main baseline CI link in JR-201 showed CD skipped. The deploy workflow, release secret and production hosts received no changes. The deployment operator must independently authenticate the production console, confirm the served key at the configured endpoint and record a redacted comparison and reviewer sign-off under DEC-2026-11-29-01. Builder Lead signs off on the isolated evidence only.
+
+## JR-206
+
+**IN REVIEW** · Inventory reverse proxy topology and migration evidence
+
+At `b0967914dffd55ca2864ce556d66acecf9b73431`, the root `Caddyfile` uses opt-in public Caddy TLS with /api paths preserved to the backend and remaining paths routed to frontend. `frontend/nginx.conf` serves the container SPA with deep-link fallback. It supplies no evidence of a host-level Nginx process. `docker-compose.prod.yml` removes database publication and replaces app ports with 127.0.0.1 mappings. The production Spring profile enables framework forwarded headers and secure cookies. Canonical Flyway migrations are V1–V3, with clean, incremental and transaction rollback tests in `FlywayMigrationLifecycleTest`. `scripts/verify-https.sh` defines actual HTTPS/redirect/routing/header/cookie checks for an approved domain. Baseline [run 46097253142](https://github.com/Edison3060/PLogIt/actions/runs/46097253142) passed the Caddy and Compose validation job with CD skipped. The historical proxy and checkout descriptions require authenticated read-only inventory. Responsible reviewer is the deployment operator.
