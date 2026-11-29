@@ -1576,3 +1576,10 @@ Prior status IN PROGRESS. Checkpoint parent `2a6421881fbcdc466b22c39b4306c22e7b2
 Added a disposable CI fixture that checks real Compose image IDs and routes TLS health and authenticated reads to the running backend. Runtime evidence is pending.
 
 Prior status IN PROGRESS. Checkpoint parent `b6e16de4ffdda613fac5e278c78ffd11a450e384`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-213) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:08:07Z | Session 22 | JR-214 | IN REVIEW
+
+One healthy and four negative local probe-rule cases passed. The CI fixture also checks TLS denial and reruns authenticated reads against unchanged running image IDs.
+
+Prior status IN PROGRESS. Checkpoint parent `ac59692b28ff1bc9edc251ef0096408192f7fe0d`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-214) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).

@@ -19,3 +19,9 @@ Read `ci.yml`, `scripts/verify-https.sh` and `HealthController.java` against the
 **Exercise isolated HTTPS revision and login parity | IN REVIEW**
 
 Run `python3 docs/junior-execution/fixtures/session22_parity.py` after the Compose smoke in CI. It verifies checkout against the Actions event SHA, expected locally built and running image IDs for both services, a one-minute health window, a locally trusted hostname-valid TLS certificate and CSRF login plus protected reads with the seeded user. The TLS gateway is a test harness. The existing Caddy test is separate. Expected 200/UP and the seeded principal. Local `python3 -m py_compile` and `git diff --check` passed; Docker daemon unavailable locally. Exact run must be reconciled.
+
+## JR-214
+
+**Reject wrong revision unhealthy and stale HTTPS | IN REVIEW**
+
+Local `python3 -B` with `runpy.run_path` on `session22_parity.py`, followed by one fresh response and four direct calls, exited 0. A stale SHA and swapped image IDs failed revision parity, HTTP 503 failed availability and an old health timestamp failed freshness. Initial import with the hyphenated path as a package failed before exercising assertions, corrected by `runpy`. CI exercises the failures across TLS where applicable, including an untrusted issuer and the wrong SAN target. Final health, session and original IDs must match. CI results pending. No production calls. Continue to parity closeout.
