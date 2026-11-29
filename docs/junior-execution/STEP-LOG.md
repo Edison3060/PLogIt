@@ -1501,3 +1501,154 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → IN REVIEW.** Close Phase 10 evidence with release traceability open [Evidence](SESSION-20-EVIDENCE.md#jr-200).
 - Reviewed by Builder Lead. Checkpoint parent `a2261c5dfce8336b621243b41a95d876c0a8d941`. Readiness is READY WITH PROVISIONAL INTEGRATION for the independent Session 21 (JR-201–JR-210). Stack future `work/plogit-phase-11` on the final unmerged Phase 10 branch. Begin only in the next authorized session and use isolated verification for SSH host trust and reverse proxy. Do not deploy or merge the phase.
+
+### 2026-11-29T01:59:16.057Z | Session 21 | JR-201
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Inventory SSH host trust and CD ownership. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-201).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `b0967914dffd55ca2864ce556d66acecf9b73431`. Continue with JR-202.
+
+### 2026-11-29T01:59:44.617Z | Session 21 | JR-202
+
+- **NOT STARTED → IN PROGRESS → DONE.** Specify SSH host trust evidence and approval. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-202).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and DECISIONS.md. Checkpoint parent `11656068764852c56afca8c6e74430ad7b2682f1`. Continue with JR-203.
+
+### 2026-11-29T02:01:28.488Z | Session 21 | JR-203
+
+- **NOT STARTED → IN PROGRESS → DONE.** Verify trusted SSH fingerprint on loopback. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-203).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and fixtures/session21_ssh.py. Checkpoint parent `41a3a25fec5eefb2ec3f3c74f3edeaf5202a6b9b`. Continue with JR-204.
+
+### 2026-11-29T02:01:31.290Z | Session 21 | JR-204
+
+- **NOT STARTED → IN PROGRESS → DONE.** Verify absent malformed and wrong SSH fingerprints fail closed. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-204).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `0dd85d098b9143b5ac06ddb5f3e8af6ba9d97b88`. Continue with JR-205.
+
+### 2026-11-29T02:01:34.124Z | Session 21 | JR-205
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Reconcile host trust verification and production sign-off. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-205).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `b578b3fb7634bf53740ff14a08c7d7cd2abbdcbb`. Continue with JR-206.
+
+### 2026-11-29T02:01:37.118Z | Session 21 | JR-206
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Inventory reverse proxy topology and migration evidence. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-206).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `1c71ffe6226f169d129823ec62d29ea6d9a92dc0`. Continue with JR-207.
+
+### 2026-11-29T02:01:39.675Z | Session 21 | JR-207
+
+- **NOT STARTED → IN PROGRESS → DONE.** Specify evidence for authenticated topology and release review. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-207).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and DECISIONS.md. Checkpoint parent `36fa17b18d6c94e47ae2301fd4794e8456ad5b8c`. Continue with JR-208.
+
+### 2026-11-29T02:03:00.513Z | Session 21 | JR-208
+
+- **NOT STARTED → IN PROGRESS → DONE.** Exercise production Compose bindings and Caddy TLS on loopback. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-208).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and fixtures/session21_proxy.py. Checkpoint parent `50f20afbf56ef9d04fb8ddf65ac202aa0a247d31`. Continue with JR-209.
+
+### 2026-11-29T02:03:03.430Z | Session 21 | JR-209
+
+- **NOT STARTED → IN PROGRESS → DONE.** Verify release inventory denies unsafe topology evidence. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-209).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `3b873794a7bb6b3e00fc3e063b8e84b4389e524e`. Continue with JR-210.
+
+### 2026-11-29T02:03:06.371Z | Session 21 | JR-210
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Reconcile topology verification with production acceptance still open. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-210).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `349b5ac4563abe0ca6279d486c0865bb73629bca`. Reconcile release-readiness and persist the next assignment only if the controller gate permits.
+
+### 2026-11-29T02:06:52.719Z | Session 21 | JR-210 reconciliation
+
+The [push CI](https://github.com/Edison3060/PLogIt/actions/runs/46213968612) and [draft PR CI](https://github.com/Edison3060/PLogIt/actions/runs/46213978830) on `ea0f50f64944771a1e6c417070abee777dd1d7e0` passed backend/Maven PostgreSQL tests, frontend, isolated Compose and paired recovery, Caddy/Compose validation, Semgrep and Trivy. Both runs skipped production CD. The closeout corrects the evidence and UTC columns for the ten Session 21 rows. [Final evidence](SESSION-21-EVIDENCE.md#session-21-closeout).
+
+
+### 2026-11-29T14:05:49Z | Session 22 | JR-211 | IN REVIEW
+
+Traced the production deployment job, HTTPS verifier and liveness controller. Production running-image identity and approved HTTPS target remain unverified.
+
+Prior status IN PROGRESS. Checkpoint parent `39e5f8db419e88294017f62422e99076d4ad0d2e`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-211) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:06:03Z | Session 22 | JR-212 | DONE
+
+Recorded operator-owned evidence and independent acceptance statuses in DEC-2026-11-29-03.
+
+Prior status IN PROGRESS. Checkpoint parent `2a6421881fbcdc466b22c39b4306c22e7b210afd`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-212) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:07:29Z | Session 22 | JR-213 | IN REVIEW
+
+Added a disposable CI fixture that checks real Compose image IDs and routes TLS health and authenticated reads to the running backend. Runtime evidence is pending.
+
+Prior status IN PROGRESS. Checkpoint parent `b6e16de4ffdda613fac5e278c78ffd11a450e384`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-213) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:08:07Z | Session 22 | JR-214 | IN REVIEW
+
+One healthy and four negative local probe-rule cases passed. The CI fixture also checks TLS denial and reruns authenticated reads against unchanged running image IDs.
+
+Prior status IN PROGRESS. Checkpoint parent `ac59692b28ff1bc9edc251ef0096408192f7fe0d`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-214) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:08:12Z | Session 22 | JR-215 | IN REVIEW
+
+Reviewed exact source and fixture scope. A current authenticated production host, TLS hostname, release log and running digest reconciliation are required for sign-off.
+
+Prior status IN PROGRESS. Checkpoint parent `431f9a3079857e5706dda7661143966a848ec61c`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-215) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:08:17Z | Session 22 | JR-216 | IN REVIEW
+
+Mapped the documented pairing and rollback safeguards, current CI drill and release provenance. The authenticated production backup and known-good release remain unverified.
+
+Prior status IN PROGRESS. Checkpoint parent `9bbe42f9be48bc6ac5a0f23d047d8f6b37a136d5`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-216) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:08:31Z | Session 22 | JR-217 | DONE
+
+Recorded DEC-2026-11-29-04 and the reversible isolated approach.
+
+Prior status IN PROGRESS. Checkpoint parent `d493806792a1dfd80a648337c575b3551dbe50cb`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-217) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:09:29Z | Session 22 | JR-218 | IN REVIEW
+
+Wired retained backend and frontend fixture images to the paired isolated restore and required authenticated byte read-back.
+
+Prior status IN PROGRESS. Checkpoint parent `9c6e1ed48abc06c2f71a62b626525d202bb2b3ce`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-218) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:10:03Z | Session 22 | JR-219 | IN REVIEW
+
+Actual shell preflight passed all local checksum and compatibility cases. Disposable CI still needs to verify the container and data state around denials.
+
+Prior status IN PROGRESS. Checkpoint parent `7b54c9192f283fc21068e8835261586b9a9ddd1c`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-219) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:10:30Z | Session 22 | JR-220 | IN REVIEW
+
+Completed Lead source and fixture review. Production rollback authorization and the real prior release remain open. Current CI must reconcile the disposable evidence.
+
+Prior status IN PROGRESS. Checkpoint parent `5606980ae8b8bd6ac227bdc3211c27e7324ce7f4`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:14:09Z | Session 22 | JR-220 | IN REVIEW
+
+Both exact-candidate runs passed parity and the rollback preflight denials. The first retained-image health request encountered a TCP reset during startup. Added bounded retries for startup health and the SPA.
+
+Prior status IN REVIEW. Checkpoint parent `91f9b97ba5cf3311645b2c7c8e53a4471980e65b`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-213 CI reconciliation | DONE
+
+Checkout SHA, both running image IDs, trusted hostname-valid TLS, fresh 200/UP and real login, identity and engagement read passed. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). Branch test SHA `66b70e6b1070777c05dfe5408f5459222be333e9`. See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-214 CI reconciliation | DONE
+
+Wrong checkout, swapped image IDs, 503 health, stale health, untrusted issuer and wrong hostname were rejected. Original running image IDs and the authenticated session survived. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). Branch test SHA `66b70e6b1070777c05dfe5408f5459222be333e9`. See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-219 CI reconciliation | DONE
+
+Missing media, modified archive, destructive and unknown migration classification were rejected before the fallback deployment. The candidate containers remained unchanged and restored manifest still matched. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). Branch test SHA `66b70e6b1070777c05dfe5408f5459222be333e9`. See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-218 and JR-220 CI reconciliation | IN REVIEW
+
+The isolated retained-image fallback and authenticated attachment read passed. Actual previous production artifacts, compatibility and written operator approval remain open. Review all Phase 11 JRs and preserve the draft PR. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).

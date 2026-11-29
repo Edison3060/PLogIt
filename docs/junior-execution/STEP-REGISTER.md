@@ -206,26 +206,26 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-198 | Reproduce Artifact traceability success | 20 | DONE | [Session 20](SESSION-20-EVIDENCE.md#jr-198) | 2026-11-28T14:10:51Z |
 | JR-199 | Reject Artifact traceability invalid operation | 20 | DONE | [Session 20](SESSION-20-EVIDENCE.md#jr-199) | 2026-11-28T14:10:53Z |
 | JR-200 | Close Artifact traceability verification | 20 | IN REVIEW | [Session 20](SESSION-20-EVIDENCE.md#jr-200) | 2026-11-28T14:11:08Z |
-| JR-201 | Inventory SSH host trust preflight | 21 | NOT STARTED | — | — |
-| JR-202 | Specify SSH host trust preflight acceptance | 21 | NOT STARTED | — | — |
-| JR-203 | Reproduce SSH host trust preflight success | 21 | NOT STARTED | — | — |
-| JR-204 | Reject SSH host trust preflight invalid operation | 21 | NOT STARTED | — | — |
-| JR-205 | Close SSH host trust preflight verification | 21 | NOT STARTED | — | — |
-| JR-206 | Inventory Server topology and reverse proxy | 21 | NOT STARTED | — | — |
-| JR-207 | Specify Server topology and reverse proxy acceptance | 21 | NOT STARTED | — | — |
-| JR-208 | Reproduce Server topology and reverse proxy success | 21 | NOT STARTED | — | — |
-| JR-209 | Reject Server topology and reverse proxy invalid operation | 21 | NOT STARTED | — | — |
-| JR-210 | Close Server topology and reverse proxy verification | 21 | NOT STARTED | — | — |
-| JR-211 | Inventory Live health and source parity | 22 | NOT STARTED | — | — |
-| JR-212 | Specify Live health and source parity acceptance | 22 | NOT STARTED | — | — |
-| JR-213 | Reproduce Live health and source parity success | 22 | NOT STARTED | — | — |
-| JR-214 | Reject Live health and source parity invalid operation | 22 | NOT STARTED | — | — |
-| JR-215 | Close Live health and source parity verification | 22 | NOT STARTED | — | — |
-| JR-216 | Inventory Rollback and recovery approval | 22 | NOT STARTED | — | — |
-| JR-217 | Specify Rollback and recovery approval acceptance | 22 | NOT STARTED | — | — |
-| JR-218 | Reproduce Rollback and recovery approval success | 22 | NOT STARTED | — | — |
-| JR-219 | Reject Rollback and recovery approval invalid operation | 22 | NOT STARTED | — | — |
-| JR-220 | Close Rollback and recovery approval verification | 22 | NOT STARTED | — | — |
+| JR-201 | Inventory SSH host trust preflight | 21 | IN REVIEW | [Evidence](SESSION-21-EVIDENCE.md#jr-201) | 2026-11-29T02:06:52.719Z |
+| JR-202 | Specify SSH host trust preflight acceptance | 21 | DONE | [Evidence](SESSION-21-EVIDENCE.md#jr-202) | 2026-11-29T02:06:52.719Z |
+| JR-203 | Reproduce SSH host trust preflight success | 21 | DONE | [Evidence](SESSION-21-EVIDENCE.md#jr-203) | 2026-11-29T02:06:52.719Z |
+| JR-204 | Reject SSH host trust preflight invalid operation | 21 | DONE | [Evidence](SESSION-21-EVIDENCE.md#jr-204) | 2026-11-29T02:06:52.719Z |
+| JR-205 | Close SSH host trust preflight verification | 21 | IN REVIEW | [Evidence](SESSION-21-EVIDENCE.md#jr-205) | 2026-11-29T02:06:52.719Z |
+| JR-206 | Inventory Server topology and reverse proxy | 21 | IN REVIEW | [Evidence](SESSION-21-EVIDENCE.md#jr-206) | 2026-11-29T02:06:52.719Z |
+| JR-207 | Specify Server topology and reverse proxy acceptance | 21 | DONE | [Evidence](SESSION-21-EVIDENCE.md#jr-207) | 2026-11-29T02:06:52.719Z |
+| JR-208 | Reproduce Server topology and reverse proxy success | 21 | DONE | [Evidence](SESSION-21-EVIDENCE.md#jr-208) | 2026-11-29T02:06:52.719Z |
+| JR-209 | Reject Server topology and reverse proxy invalid operation | 21 | DONE | [Evidence](SESSION-21-EVIDENCE.md#jr-209) | 2026-11-29T02:06:52.719Z |
+| JR-210 | Close Server topology and reverse proxy verification | 21 | IN REVIEW | [Evidence](SESSION-21-EVIDENCE.md#jr-210) | 2026-11-29T02:06:52.719Z |
+| JR-211 | Inventory Live health and source parity | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-211) | 2026-11-29 |
+| JR-212 | Specify Live health and source parity acceptance | 22 | DONE | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-212) | 2026-11-29 |
+| JR-213 | Reproduce Live health and source parity success | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
+| JR-214 | Reject Live health and source parity invalid operation | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
+| JR-215 | Close Live health and source parity verification | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-215) | 2026-11-29 |
+| JR-216 | Inventory Rollback and recovery approval | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-216) | 2026-11-29 |
+| JR-217 | Specify Rollback and recovery approval acceptance | 22 | DONE | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-217) | 2026-11-29 |
+| JR-218 | Reproduce Rollback and recovery approval success | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-218) | 2026-11-29 |
+| JR-219 | Reject Rollback and recovery approval invalid operation | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
+| JR-220 | Close Rollback and recovery approval verification | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) | 2026-11-29 |
 | JR-221 | Inventory Real legacy evidence fixture | 23 | NOT STARTED | — | — |
 | JR-222 | Specify Real legacy evidence fixture acceptance | 23 | NOT STARTED | — | — |
 | JR-223 | Reproduce Real legacy evidence fixture success | 23 | NOT STARTED | — | — |

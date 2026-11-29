@@ -1084,3 +1084,193 @@ Phase 10 branch `work/plogit-phase-10` and draft [PR #33](https://github.com/Edi
 - JR-200 IN REVIEW
 
 Readiness is READY WITH PROVISIONAL INTEGRATION for the independent Session 21 (JR-201–JR-210). Stack future `work/plogit-phase-11` on the final unmerged Phase 10 branch. Begin only in the next authorized session and use isolated verification for SSH host trust and reverse proxy. Do not deploy or merge the phase. [Session 20 evidence](SESSION-20-EVIDENCE.md). Phase 09 recovery acceptance, JR-190 advisory triage, INT-001 and production authorization remain open.
+
+### 2026-11-29T01:59:16.057Z | Session 21 | JR-201
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-201. Checkpoint parent `b0967914dffd55ca2864ce556d66acecf9b73431`.
+
+- JR-201 IN REVIEW
+
+Continue with JR-202. [Evidence](SESSION-21-EVIDENCE.md#jr-201). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T01:59:44.617Z | Session 21 | JR-202
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-202. Checkpoint parent `11656068764852c56afca8c6e74430ad7b2682f1`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+
+Continue with JR-203. [Evidence](SESSION-21-EVIDENCE.md#jr-202). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:01:28.488Z | Session 21 | JR-203
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-203. Checkpoint parent `41a3a25fec5eefb2ec3f3c74f3edeaf5202a6b9b`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+
+Continue with JR-204. [Evidence](SESSION-21-EVIDENCE.md#jr-203). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:01:31.290Z | Session 21 | JR-204
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-204. Checkpoint parent `0dd85d098b9143b5ac06ddb5f3e8af6ba9d97b88`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+- JR-204 DONE
+
+Continue with JR-205. [Evidence](SESSION-21-EVIDENCE.md#jr-204). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:01:34.124Z | Session 21 | JR-205
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-205. Checkpoint parent `b578b3fb7634bf53740ff14a08c7d7cd2abbdcbb`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+- JR-204 DONE
+- JR-205 IN REVIEW
+
+Continue with JR-206. [Evidence](SESSION-21-EVIDENCE.md#jr-205). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:01:37.118Z | Session 21 | JR-206
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-206. Checkpoint parent `1c71ffe6226f169d129823ec62d29ea6d9a92dc0`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+- JR-204 DONE
+- JR-205 IN REVIEW
+- JR-206 IN REVIEW
+
+Continue with JR-207. [Evidence](SESSION-21-EVIDENCE.md#jr-206). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:01:39.675Z | Session 21 | JR-207
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-207. Checkpoint parent `36fa17b18d6c94e47ae2301fd4794e8456ad5b8c`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+- JR-204 DONE
+- JR-205 IN REVIEW
+- JR-206 IN REVIEW
+- JR-207 DONE
+
+Continue with JR-208. [Evidence](SESSION-21-EVIDENCE.md#jr-207). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:03:00.513Z | Session 21 | JR-208
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-208. Checkpoint parent `50f20afbf56ef9d04fb8ddf65ac202aa0a247d31`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+- JR-204 DONE
+- JR-205 IN REVIEW
+- JR-206 IN REVIEW
+- JR-207 DONE
+- JR-208 DONE
+
+Continue with JR-209. [Evidence](SESSION-21-EVIDENCE.md#jr-208). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:03:03.430Z | Session 21 | JR-209
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-209. Checkpoint parent `3b873794a7bb6b3e00fc3e063b8e84b4389e524e`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+- JR-204 DONE
+- JR-205 IN REVIEW
+- JR-206 IN REVIEW
+- JR-207 DONE
+- JR-208 DONE
+- JR-209 DONE
+
+Continue with JR-210. [Evidence](SESSION-21-EVIDENCE.md#jr-209). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+### 2026-11-29T02:03:06.371Z | Session 21 | JR-210
+
+Phase 11 `work/plogit-phase-11` stacks on unmerged [Phase 10 #33](https://github.com/Edison3060/PLogIt/pull/33). Last assessed JR-210. Checkpoint parent `349b5ac4563abe0ca6279d486c0865bb73629bca`.
+
+- JR-201 IN REVIEW
+- JR-202 DONE
+- JR-203 DONE
+- JR-204 DONE
+- JR-205 IN REVIEW
+- JR-206 IN REVIEW
+- JR-207 DONE
+- JR-208 DONE
+- JR-209 DONE
+- JR-210 IN REVIEW
+
+Reconcile release-readiness and persist the next assignment only if the controller gate permits. [Evidence](SESSION-21-EVIDENCE.md#jr-210). Carry INT-001, Phase 10 release provenance and dependency review, independently authenticated production host/topology evidence and production authorization.
+
+## Session 21 closeout | 2026-11-29T02:06:52.719Z
+
+**READY WITH PROVISIONAL INTEGRATION**. [Draft PR #36](https://github.com/Edison3060/PLogIt/pull/36) stacks on unmerged #33. All ten checkpoints reached GitHub. JR-202, JR-203, JR-204, JR-207, JR-208 and JR-209 DONE. JR-201, JR-205, JR-206 and JR-210 IN REVIEW for independently authenticated production identity/topology and reviewer sign-off. The [push CI](https://github.com/Edison3060/PLogIt/actions/runs/46213968612) and [draft PR CI](https://github.com/Edison3060/PLogIt/actions/runs/46213978830) on `ea0f50f64944771a1e6c417070abee777dd1d7e0` passed backend/Maven PostgreSQL tests, frontend, isolated Compose and paired recovery, Caddy/Compose validation, Semgrep and Trivy. Both runs skipped production CD.
+
+Next authorized increment is Session 22, JR-211–JR-220 on the same branch. Begin with isolated health/source parity verification. Keep all release debt from DEC-2026-11-06-11, DEC-2026-11-28-03/05, DEC-2026-11-29-01/02 and INT-001. Keep production release and phase merge gated. [Commands and pushed checkpoints](SESSION-21-EVIDENCE.md#session-21-closeout).
+
+
+### 2026-11-29T14:05:49Z | Session 22 | JR-211
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `39e5f8db419e88294017f62422e99076d4ad0d2e`. JR-211 IN REVIEW. Continue at JR-212. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-211). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:06:03Z | Session 22 | JR-212
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `2a6421881fbcdc466b22c39b4306c22e7b210afd`. JR-211 IN REVIEW, JR-212 DONE. Continue at JR-213. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-212). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:07:29Z | Session 22 | JR-213
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `b6e16de4ffdda613fac5e278c78ffd11a450e384`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW. Continue at JR-214. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-213). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:08:07Z | Session 22 | JR-214
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `ac59692b28ff1bc9edc251ef0096408192f7fe0d`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW. Continue at JR-215. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-214). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:08:12Z | Session 22 | JR-215
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `431f9a3079857e5706dda7661143966a848ec61c`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW, JR-215 IN REVIEW. Continue at JR-216. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-215). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:08:17Z | Session 22 | JR-216
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `9bbe42f9be48bc6ac5a0f23d047d8f6b37a136d5`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW, JR-215 IN REVIEW, JR-216 IN REVIEW. Continue at JR-217. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-216). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:08:31Z | Session 22 | JR-217
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `d493806792a1dfd80a648337c575b3551dbe50cb`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW, JR-215 IN REVIEW, JR-216 IN REVIEW, JR-217 DONE. Continue at JR-218. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-217). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:09:29Z | Session 22 | JR-218
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `9c6e1ed48abc06c2f71a62b626525d202bb2b3ce`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW, JR-215 IN REVIEW, JR-216 IN REVIEW, JR-217 DONE, JR-218 IN REVIEW. Continue at JR-219. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-218). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:10:03Z | Session 22 | JR-219
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `7b54c9192f283fc21068e8835261586b9a9ddd1c`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW, JR-215 IN REVIEW, JR-216 IN REVIEW, JR-217 DONE, JR-218 IN REVIEW, JR-219 IN REVIEW. Continue at JR-220. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-219). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:10:30Z | Session 22 | JR-220
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `5606980ae8b8bd6ac227bdc3211c27e7324ce7f4`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW, JR-215 IN REVIEW, JR-216 IN REVIEW, JR-217 DONE, JR-218 IN REVIEW, JR-219 IN REVIEW, JR-220 IN REVIEW. Check current-head CI, reconcile the Phase 11 gate and update the controller when safe. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+
+### 2026-11-29T14:14:09Z | Session 22 | JR-220
+
+`work/plogit-phase-11` resumes `39e5f8db419e88294017f62422e99076d4ad0d2e` above unmerged Phase 10 #33. Draft #36. Checkpoint parent `91f9b97ba5cf3311645b2c7c8e53a4471980e65b`. JR-211 IN REVIEW, JR-212 DONE, JR-213 IN REVIEW, JR-214 IN REVIEW, JR-215 IN REVIEW, JR-216 IN REVIEW, JR-217 DONE, JR-218 IN REVIEW, JR-219 IN REVIEW, JR-220 IN REVIEW. Check current-head CI, reconcile the Phase 11 gate and update the controller when safe. [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220). Production identity, current deployed artifacts, recovery approval and INT-001 remain open.
+
+## Session 22 closeout | 2026-11-29T14:17:45Z
+
+**READY WITH PROVISIONAL INTEGRATION** for independent Session 23. JR-212/213/214/217/219 DONE. JR-211/215/216/218/220 IN REVIEW. Last tested branch head `66b70e6b1070777c05dfe5408f5459222be333e9`. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287) passed backend, frontend, Compose health/TLS and restored-media checks, Semgrep, Trivy and proxy validation. CD skipped. The rehearsal used the current app payload with prior fixture IDs. Production host and current release lineage, previous production artifacts, owner/operator authorization and INT-001 remain open. [Phase 11 #36](https://github.com/Edison3060/PLogIt/pull/36) stays draft above unmerged #33. This new tracking-only checkpoint contains the closeout. Start Session 23 JR-221–JR-230 separately and stack `work/plogit-phase-12` on the latest verified Phase 11 checkpoint. No JR-221 work began. [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
