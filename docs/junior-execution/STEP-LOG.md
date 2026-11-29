@@ -1555,3 +1555,10 @@ Both candidate CI runs passed their configured validation with production CD ski
 ### 2026-11-29T02:06:52.719Z | Session 21 | JR-210 reconciliation
 
 The [push CI](https://github.com/Edison3060/PLogIt/actions/runs/46213968612) and [draft PR CI](https://github.com/Edison3060/PLogIt/actions/runs/46213978830) on `ea0f50f64944771a1e6c417070abee777dd1d7e0` passed backend/Maven PostgreSQL tests, frontend, isolated Compose and paired recovery, Caddy/Compose validation, Semgrep and Trivy. Both runs skipped production CD. The closeout corrects the evidence and UTC columns for the ten Session 21 rows. [Final evidence](SESSION-21-EVIDENCE.md#session-21-closeout).
+
+
+### 2026-11-29T14:05:49Z | Session 22 | JR-211 | IN REVIEW
+
+Traced the production deployment job, HTTPS verifier and liveness controller. Production running-image identity and approved HTTPS target remain unverified.
+
+Prior status IN PROGRESS. Checkpoint parent `39e5f8db419e88294017f62422e99076d4ad0d2e`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-211) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).

@@ -1,0 +1,9 @@
+# Session 22 | release parity and rollback verification
+
+## JR-211
+
+**Inventory deployment and health evidence | IN REVIEW**
+
+- Source reviewed at `39e5f8db419e88294017f62422e99076d4ad0d2e`: `.github/workflows/ci.yml` deploy job, `README.md` Production HTTPS, `scripts/verify-https.sh`, `HealthController.java`, and `Dockerfile` healthchecks. Candidate CD checks out the target SHA over pinned SSH and runs Compose with `--build`. It does not attest running backend/frontend IDs against scanned images. The HTTPS verifier exercises health, headers, security cookies, SPA fallback and redirect. Health returns application, liveness and observation timestamp, with no revision or dependency readiness.
+- Read job metadata via GitHub Actions for [main run 42213981592](https://github.com/Edison3060/PLogIt/actions/runs/42213981592) and [Phase 11 run 46213968612](https://github.com/Edison3060/PLogIt/actions/runs/46213968612). The latest listed main CI uses `0fce5181a2265af5b37a8621d0156eb2eace21f8`. Its backend image scan failed and CD was skipped. Phase CI passed its validation jobs and skipped CD. No deployment log from those runs establishes a current release.
+- Expected authenticated operator inventory: verified production hostname, deployed release and running image IDs, with an HTTPS observation. Actual: repository hostname is an example and no approved endpoint, host-console report or image record is attached. No production probe or server mutation. Maintainer/deployment operator owns source lineage and endpoint attribution. Continue with acceptance criteria.
