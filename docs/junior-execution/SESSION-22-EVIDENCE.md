@@ -61,3 +61,9 @@ Executed `bash -eu`, sourced only `require_recovery_checkpoint` from `session22_
 **Record Phase 11 release and rollback gate | IN REVIEW**
 
 Reviewed JR-201 through JR-220 and DEC-2026-11-29-01 through -04. The phase exit requires authenticated production host identity and observable behavior, an independently proven prior production artifact and rehearsed rollback, operator sign-off and mandatory green CI. Prior evidence covers isolated SSH/Caddy and paired data. Session 22 local rule tests cover fresh/mismatched/stale HTTP inputs and checksum/compatibility rejection. The first local scratch command failed because /tmp was unavailable in this runtime. Rerunning with mktemp inside the workspace exited 0 and passed all six checksum/compatibility cases. The new Compose and retained-image runtime results need reconciliation on the exact Session 22 checkpoint. Keep production and merge on hold. Continue independently to Phase 12 only after persisting and reviewing all ten assessments.
+
+## JR-220
+
+**Wait for disposable rollback services before probing | IN REVIEW**
+
+On `91f9b97ba5cf3311645b2c7c8e53a4471980e65b`, [push CI 46271367851](https://github.com/Edison3060/PLogIt/actions/runs/46271367851) and [PR CI 46271373720](https://github.com/Edison3060/PLogIt/actions/runs/46271373720) verified revision/image parity, TLS, real login and protected reads, plus all six parity denials. Both restored and then denied missing/changed media and destructive/unknown classification. Both started the derived images before the first read failed with curl exit 56 (connection reset), which the original refusal-only retry missed. Failed runs are retained. Add bounded retry-all-errors to idempotent startup reads only. No retries on login or attachment reads. `bash -n` and `git diff --check` passed. Re-run full exact-candidate CI.

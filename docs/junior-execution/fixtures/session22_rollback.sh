@@ -91,9 +91,9 @@ done
 api="http://$(docker port "$prior_backend" 8080/tcp)/api"
 spa="http://$(docker port "$prior_frontend" 80/tcp)"
 jar="$checkpoint/rollback-cookies"
-health="$(curl -fsS --retry 35 --retry-delay 2 --retry-connrefused --max-time 5 -c "$jar" "$api/health")"
+health="$(curl -fsS --retry 35 --retry-delay 2 --retry-all-errors --retry-max-time 90 --max-time 5 -c "$jar" "$api/health")"
 python3 -c 'import json,sys; assert json.loads(sys.argv[1])["status"] == "UP"' "$health"
-curl -fsS --retry 15 --retry-delay 2 --retry-connrefused "$spa/engagements" |
+curl -fsS --retry 15 --retry-delay 2 --retry-all-errors --retry-max-time 35 --max-time 5 "$spa/engagements" |
     grep -Fq '<div id="root"></div>'
 csrf="$(awk '$6 == "XSRF-TOKEN" {token=$7} END {print token}' "$jar")"
 test -n "$csrf"

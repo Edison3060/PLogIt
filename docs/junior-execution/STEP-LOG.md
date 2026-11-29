@@ -1625,3 +1625,10 @@ Prior status IN PROGRESS. Checkpoint parent `7b54c9192f283fc21068e8835261586b9a9
 Completed Lead source and fixture review. Production rollback authorization and the real prior release remain open. Current CI must reconcile the disposable evidence.
 
 Prior status IN PROGRESS. Checkpoint parent `5606980ae8b8bd6ac227bdc3211c27e7324ce7f4`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:14:09Z | Session 22 | JR-220 | IN REVIEW
+
+Both exact-candidate runs passed parity and the rollback preflight denials. The first retained-image health request encountered a TCP reset during startup. Added bounded retries for startup health and the SPA.
+
+Prior status IN REVIEW. Checkpoint parent `91f9b97ba5cf3311645b2c7c8e53a4471980e65b`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
