@@ -1521,3 +1521,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → DONE.** Verify absent malformed and wrong SSH fingerprints fail closed. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-204).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `0dd85d098b9143b5ac06ddb5f3e8af6ba9d97b88`. Continue with JR-205.
+
+### 2026-11-29T02:01:34.124Z | Session 21 | JR-205
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Reconcile host trust verification and production sign-off. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-205).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `b578b3fb7634bf53740ff14a08c7d7cd2abbdcbb`. Continue with JR-206.

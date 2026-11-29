@@ -25,3 +25,9 @@ Ran `python3 docs/junior-execution/fixtures/session21_ssh.py positive /path/to/d
 **DONE** · Verify absent malformed and wrong SSH fingerprints fail closed
 
 Ran `python3 docs/junior-execution/fixtures/session21_ssh.py negative /path/to/drone-ssh` on the same toolchain. Missing and malformed values both exited 1 in the exact workflow branch with an error, before any SSH invocation. A different valid SHA-256 value passed the syntax guard, then Drone SSH exited 1 with fingerprint mismatch. The loopback fixture observed zero authentication callbacks and zero commands in the mismatch. Builder Lead reviewed the result and confirmed the live workflow was outside the fixture.
+
+## JR-205
+
+**IN REVIEW** · Reconcile host trust verification and production sign-off
+
+Re-ran positive and negative fixture cases on Phase 10's unchanged deployment source. Match succeeded. Missing, malformed and valid-looking mismatch were denied at their respective gates. The exercised code and pinned client are listed in JR-201 and JR-203. The non-main baseline CI link in JR-201 showed CD skipped. The deploy workflow, release secret and production hosts received no changes. The deployment operator must independently authenticate the production console, confirm the served key at the configured endpoint and record a redacted comparison and reviewer sign-off under DEC-2026-11-29-01. Builder Lead signs off on the isolated evidence only.
