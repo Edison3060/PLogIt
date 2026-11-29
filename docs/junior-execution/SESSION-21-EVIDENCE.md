@@ -19,3 +19,9 @@ DEC-2026-11-29-01 records the SHA-256 input format, independent console and host
 **DONE** · Verify trusted SSH fingerprint on loopback
 
 Ran `python3 docs/junior-execution/fixtures/session21_ssh.py positive /path/to/drone-ssh` with PyYAML 6.0.3, Paramiko 4.0.0, OpenSSH 10.0p2 and Drone SSH 1.8.2. The action pin at `068c0c7a4e59a5ae12fb7cb454b05735d830c82b` defaults to Drone SSH 1.8.2. The synthetic server key was generated locally. The expected fingerprint came from `ssh-keygen -lf console.pub -E sha256` against its independently held fixture public key. The actual workflow guard accepted it. The client received the same key over loopback, authenticated only with the scoped fixture public-key account and received the marker. Guard 0, SSH 0, two public-key callbacks and one accepted marker. An initial fixture run failed authentication because the test server did not advertise public-key authentication. The fixture was corrected and both cases were rerun. The marker endpoint accepts a fixed literal and executes no shell. Builder Lead reviewed.
+
+## JR-204
+
+**DONE** · Verify absent malformed and wrong SSH fingerprints fail closed
+
+Ran `python3 docs/junior-execution/fixtures/session21_ssh.py negative /path/to/drone-ssh` on the same toolchain. Missing and malformed values both exited 1 in the exact workflow branch with an error, before any SSH invocation. A different valid SHA-256 value passed the syntax guard, then Drone SSH exited 1 with fingerprint mismatch. The loopback fixture observed zero authentication callbacks and zero commands in the mismatch. Builder Lead reviewed the result and confirmed the live workflow was outside the fixture.

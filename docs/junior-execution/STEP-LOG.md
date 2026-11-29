@@ -1516,3 +1516,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → DONE.** Verify trusted SSH fingerprint on loopback. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-203).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and fixtures/session21_ssh.py. Checkpoint parent `41a3a25fec5eefb2ec3f3c74f3edeaf5202a6b9b`. Continue with JR-204.
+
+### 2026-11-29T02:01:31.290Z | Session 21 | JR-204
+
+- **NOT STARTED → IN PROGRESS → DONE.** Verify absent malformed and wrong SSH fingerprints fail closed. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-204).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `0dd85d098b9143b5ac06ddb5f3e8af6ba9d97b88`. Continue with JR-205.

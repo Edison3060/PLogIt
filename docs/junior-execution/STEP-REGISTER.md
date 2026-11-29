@@ -209,7 +209,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-201 | Inventory SSH host trust preflight | 21 | IN REVIEW | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-201) |
 | JR-202 | Specify SSH host trust preflight acceptance | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-202) |
 | JR-203 | Reproduce SSH host trust preflight success | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-203) |
-| JR-204 | Reject SSH host trust preflight invalid operation | 21 | NOT STARTED | — | — |
+| JR-204 | Reject SSH host trust preflight invalid operation | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-204) |
 | JR-205 | Close SSH host trust preflight verification | 21 | NOT STARTED | — | — |
 | JR-206 | Inventory Server topology and reverse proxy | 21 | NOT STARTED | — | — |
 | JR-207 | Specify Server topology and reverse proxy acceptance | 21 | NOT STARTED | — | — |
