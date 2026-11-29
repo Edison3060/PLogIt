@@ -37,3 +37,9 @@ Re-ran positive and negative fixture cases on Phase 10's unchanged deployment so
 **IN REVIEW** · Inventory reverse proxy topology and migration evidence
 
 At `b0967914dffd55ca2864ce556d66acecf9b73431`, the root `Caddyfile` uses opt-in public Caddy TLS with /api paths preserved to the backend and remaining paths routed to frontend. `frontend/nginx.conf` serves the container SPA with deep-link fallback. It supplies no evidence of a host-level Nginx process. `docker-compose.prod.yml` removes database publication and replaces app ports with 127.0.0.1 mappings. The production Spring profile enables framework forwarded headers and secure cookies. Canonical Flyway migrations are V1–V3, with clean, incremental and transaction rollback tests in `FlywayMigrationLifecycleTest`. `scripts/verify-https.sh` defines actual HTTPS/redirect/routing/header/cookie checks for an approved domain. Baseline [run 46097253142](https://github.com/Edison3060/PLogIt/actions/runs/46097253142) passed the Caddy and Compose validation job with CD skipped. The historical proxy and checkout descriptions require authenticated read-only inventory. Responsible reviewer is the deployment operator.
+
+## JR-207
+
+**DONE** · Specify evidence for authenticated topology and release review
+
+DEC-2026-11-29-02 identifies the expected topology, read-only evidence fields, actual repository defaults, ownership and observation rules. Files in the phase checkout and a synthetic proxy are sufficient for fixture testing. Operator-verified live topology is a separate acceptance criterion. Builder Lead reviewed the invariant against the current README and production Compose.

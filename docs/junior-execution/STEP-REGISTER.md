@@ -212,7 +212,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-204 | Reject SSH host trust preflight invalid operation | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-204) |
 | JR-205 | Close SSH host trust preflight verification | 21 | IN REVIEW | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-205) |
 | JR-206 | Inventory Server topology and reverse proxy | 21 | IN REVIEW | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-206) |
-| JR-207 | Specify Server topology and reverse proxy acceptance | 21 | NOT STARTED | — | — |
+| JR-207 | Specify Server topology and reverse proxy acceptance | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-207) |
 | JR-208 | Reproduce Server topology and reverse proxy success | 21 | NOT STARTED | — | — |
 | JR-209 | Reject Server topology and reverse proxy invalid operation | 21 | NOT STARTED | — | — |
 | JR-210 | Close Server topology and reverse proxy verification | 21 | NOT STARTED | — | — |

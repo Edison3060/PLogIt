@@ -1531,3 +1531,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → IN REVIEW.** Inventory reverse proxy topology and migration evidence. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-206).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `1c71ffe6226f169d129823ec62d29ea6d9a92dc0`. Continue with JR-207.
+
+### 2026-11-29T02:01:39.675Z | Session 21 | JR-207
+
+- **NOT STARTED → IN PROGRESS → DONE.** Specify evidence for authenticated topology and release review. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-207).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and DECISIONS.md. Checkpoint parent `36fa17b18d6c94e47ae2301fd4794e8456ad5b8c`. Continue with JR-208.
