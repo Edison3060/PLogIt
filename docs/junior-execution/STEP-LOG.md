@@ -1569,3 +1569,10 @@ Prior status IN PROGRESS. Checkpoint parent `39e5f8db419e88294017f62422e99076d4a
 Recorded operator-owned evidence and independent acceptance statuses in DEC-2026-11-29-03.
 
 Prior status IN PROGRESS. Checkpoint parent `2a6421881fbcdc466b22c39b4306c22e7b210afd`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-212) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:07:29Z | Session 22 | JR-213 | IN REVIEW
+
+Added a disposable CI fixture that checks real Compose image IDs and routes TLS health and authenticated reads to the running backend. Runtime evidence is pending.
+
+Prior status IN PROGRESS. Checkpoint parent `b6e16de4ffdda613fac5e278c78ffd11a450e384`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-213) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).

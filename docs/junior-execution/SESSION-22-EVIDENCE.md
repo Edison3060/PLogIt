@@ -13,3 +13,9 @@
 **Specify source parity and live acceptance | DONE**
 
 Read `ci.yml`, `scripts/verify-https.sh` and `HealthController.java` against the original phase invariant. CI status is based on the target SHA and required job outcomes. Deployment status is based on the authorized run and host identity. Reachability is based on the approved hostname and a verified TLS connection. Live verification additionally requires immutable artifact lineage, service-specific running IDs, fresh health and authorized login/read evidence. Observed: these are split across source and existing scripts, and the repository has no accepted production reconciliation record. This specification authorizes a fixture only. Continue with isolated positives.
+
+## JR-213
+
+**Exercise isolated HTTPS revision and login parity | IN REVIEW**
+
+Run `python3 docs/junior-execution/fixtures/session22_parity.py` after the Compose smoke in CI. It verifies checkout against the Actions event SHA, expected locally built and running image IDs for both services, a one-minute health window, a locally trusted hostname-valid TLS certificate and CSRF login plus protected reads with the seeded user. The TLS gateway is a test harness. The existing Caddy test is separate. Expected 200/UP and the seeded principal. Local `python3 -m py_compile` and `git diff --check` passed; Docker daemon unavailable locally. Exact run must be reconciled.
