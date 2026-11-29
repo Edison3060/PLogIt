@@ -43,3 +43,9 @@ At `b0967914dffd55ca2864ce556d66acecf9b73431`, the root `Caddyfile` uses opt-in 
 **DONE** · Specify evidence for authenticated topology and release review
 
 DEC-2026-11-29-02 identifies the expected topology, read-only evidence fields, actual repository defaults, ownership and observation rules. Files in the phase checkout and a synthetic proxy are sufficient for fixture testing. Operator-verified live topology is a separate acceptance criterion. Builder Lead reviewed the invariant against the current README and production Compose.
+
+## JR-208
+
+**DONE** · Exercise production Compose bindings and Caddy TLS on loopback
+
+Ran `python3 docs/junior-execution/fixtures/session21_proxy.py positive /path/to/docker-compose /path/to/caddy` with Docker Compose v2.35.1 and Caddy v2.10.2. Compose rendered no DB port, 127.0.0.1:8090 and :8081 for the app, and TCP 80/443 and UDP 443 for Caddy. A temporary copy of the canonical Caddyfile changed only test addresses, ports, admin settings and certificate issuer. Real Caddy accepted the trusted fixture CA, routed /api/health to the API fixture and preserved its path, scheme, host and CSRF cookie. It passed through API 404, served the SPA marker and emitted 308 and the expected security headers. An untrusted CA produced a client certificate verification error. Earlier test attempts exposed a fixture string escape and a redirect to the canonical port 443. Fixed the fixture and asserted the redirect separately from the high-port TLS request. Canonical `caddy validate` and `sh -n scripts/verify-https.sh` passed. Prior [Phase 10 regression](https://github.com/Edison3060/PLogIt/actions/runs/46097253142) ran real PostgreSQL/Flyway with V1–V3, including clean, incremental and failure cases. This local fixture uses synthetic upstreams and performs no migrations or host inventory. Builder Lead reviewed.
