@@ -55,3 +55,9 @@ Ran `python3 docs/junior-execution/fixtures/session21_proxy.py positive /path/to
 **DONE** · Verify release inventory denies unsafe topology evidence
 
 Ran `python3 docs/junior-execution/fixtures/session21_proxy.py negative /path/to/docker-compose /path/to/caddy`. The read-only fixture policy rejected three cases individually: absent console attestation, a genuinely different Git parent SHA as a stale checkout, and a real Compose render after a temporary third file added a public 5432 mapping. Expected and observed rejection reasons matched and exit was 0. No containers or database were started by these negative cases. The test harness expresses the release review rule. Live console authorization, clean checkout and network exposure still require operator evidence. The current CD workflow checks out the target SHA but does not implement this full inventory gate. Builder Lead reviewed.
+
+## JR-210
+
+**IN REVIEW** · Reconcile topology verification with production acceptance still open
+
+The positive and negative loopback suites both passed when rerun, and the unchanged Caddyfile validation and HTTPS script syntax check passed. A local frontend regression on Node 24.22.3/npm 11.19.1 ran `npm ci --no-audit --no-fund`, `npm run lint`, `npm run build` and `npm test -- --run`. Build and lint passed and all 25 tests passed. The work adds tests and tracking. Main and the production workflow remain outside the patch. Authenticated production checkout, actual listeners and proxy, certificate and migration inventory, signed acceptance and release authorization are pending under DEC-2026-11-29-01 and DEC-2026-11-29-02. JR-190, JR-200 and INT-001 remain open. Independent Session 22 fixture work can proceed with production release acceptance withheld, provided current checks pass. Builder Lead signs off on the local verification only.

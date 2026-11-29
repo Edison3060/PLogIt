@@ -1546,3 +1546,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → DONE.** Verify release inventory denies unsafe topology evidence. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-209).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `3b873794a7bb6b3e00fc3e063b8e84b4389e524e`. Continue with JR-210.
+
+### 2026-11-29T02:03:06.371Z | Session 21 | JR-210
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Reconcile topology verification with production acceptance still open. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-210).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `349b5ac4563abe0ca6279d486c0865bb73629bca`. Reconcile release-readiness and persist the next assignment only if the controller gate permits.
