@@ -208,7 +208,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-200 | Close Artifact traceability verification | 20 | IN REVIEW | [Session 20](SESSION-20-EVIDENCE.md#jr-200) | 2026-11-28T14:11:08Z |
 | JR-201 | Inventory SSH host trust preflight | 21 | IN REVIEW | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-201) |
 | JR-202 | Specify SSH host trust preflight acceptance | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-202) |
-| JR-203 | Reproduce SSH host trust preflight success | 21 | NOT STARTED | — | — |
+| JR-203 | Reproduce SSH host trust preflight success | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-203) |
 | JR-204 | Reject SSH host trust preflight invalid operation | 21 | NOT STARTED | — | — |
 | JR-205 | Close SSH host trust preflight verification | 21 | NOT STARTED | — | — |
 | JR-206 | Inventory Server topology and reverse proxy | 21 | NOT STARTED | — | — |

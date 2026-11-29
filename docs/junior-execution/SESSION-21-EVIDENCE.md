@@ -13,3 +13,9 @@ The Builder Lead inspected `.github/workflows/ci.yml`, the current README, Phase
 **DONE** · Specify SSH host trust evidence and approval
 
 DEC-2026-11-29-01 records the SHA-256 input format, independent console and hosted secret binding, safe comparison, owners and approval boundary. Review checked the source guard, the pinned action's input and checkout gating. The specification is complete. Production trust remains open.
+
+## JR-203
+
+**DONE** · Verify trusted SSH fingerprint on loopback
+
+Ran `python3 docs/junior-execution/fixtures/session21_ssh.py positive /path/to/drone-ssh` with PyYAML 6.0.3, Paramiko 4.0.0, OpenSSH 10.0p2 and Drone SSH 1.8.2. The action pin at `068c0c7a4e59a5ae12fb7cb454b05735d830c82b` defaults to Drone SSH 1.8.2. The synthetic server key was generated locally. The expected fingerprint came from `ssh-keygen -lf console.pub -E sha256` against its independently held fixture public key. The actual workflow guard accepted it. The client received the same key over loopback, authenticated only with the scoped fixture public-key account and received the marker. Guard 0, SSH 0, two public-key callbacks and one accepted marker. An initial fixture run failed authentication because the test server did not advertise public-key authentication. The fixture was corrected and both cases were rerun. The marker endpoint accepts a fixed literal and executes no shell. Builder Lead reviewed.
