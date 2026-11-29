@@ -61,3 +61,29 @@ Ran `python3 docs/junior-execution/fixtures/session21_proxy.py negative /path/to
 **IN REVIEW** · Reconcile topology verification with production acceptance still open
 
 The positive and negative loopback suites both passed when rerun, and the unchanged Caddyfile validation and HTTPS script syntax check passed. A local frontend regression on Node 24.22.3/npm 11.19.1 ran `npm ci --no-audit --no-fund`, `npm run lint`, `npm run build` and `npm test -- --run`. Build and lint passed and all 25 tests passed. The work adds tests and tracking. Main and the production workflow remain outside the patch. Authenticated production checkout, actual listeners and proxy, certificate and migration inventory, signed acceptance and release authorization are pending under DEC-2026-11-29-01 and DEC-2026-11-29-02. JR-190, JR-200 and INT-001 remain open. Independent Session 22 fixture work can proceed with production release acceptance withheld, provided current checks pass. Builder Lead signs off on the local verification only.
+
+## Session 21 closeout
+
+### Verification and provenance
+
+The [push CI](https://github.com/Edison3060/PLogIt/actions/runs/46213968612) and [draft PR CI](https://github.com/Edison3060/PLogIt/actions/runs/46213978830) on `ea0f50f64944771a1e6c417070abee777dd1d7e0` passed backend/Maven PostgreSQL tests, frontend, isolated Compose and paired recovery, Caddy/Compose validation, Semgrep and Trivy. Both runs skipped production CD.
+
+The latest recorded main run [42213981592](https://github.com/Edison3060/PLogIt/actions/runs/42213981592) at `0fce5181a2265af5b37a8621d0156eb2eace21f8` failed the blocking backend image scan and skipped CD on 2026-11-06. The November 2 fingerprint failure is historical. The operator still owns current production evidence.
+
+The Builder Lead fetched and reviewed the pushed diff and reran all four fixture modes at `ea0f50f64944771a1e6c417070abee777dd1d7e0` with Python 3.12.14. The seven changed files are tracking documents and the two fixtures. Git diff whitespace check passed and the detached verification worktree was clean.
+
+### Fixture commands
+
+In a disposable, non-production checkout, install Paramiko 4.0.0 and PyYAML 6.0.3 in an isolated Python environment. Use the Linux [Drone SSH 1.8.2](https://github.com/appleboy/drone-ssh/releases/tag/v1.8.2) release selected by the pinned action, [Compose v2.35.1](https://github.com/docker/compose/releases/tag/v2.35.1) and [Caddy v2.10.2](https://github.com/caddyserver/caddy/releases/tag/v2.10.2). The downloaded Linux assets matched the release SHA-256 metadata or companion checksum. From the repo root:
+
+```bash
+python3 -W error docs/junior-execution/fixtures/session21_ssh.py positive /path/to/drone-ssh
+python3 -W error docs/junior-execution/fixtures/session21_ssh.py negative /path/to/drone-ssh
+python3 -W error docs/junior-execution/fixtures/session21_proxy.py positive /path/to/docker-compose /path/to/caddy
+python3 -W error docs/junior-execution/fixtures/session21_proxy.py negative /path/to/docker-compose /path/to/caddy
+sh -n scripts/verify-https.sh
+```
+
+### Pushed checkpoints
+
+[JR-201](https://github.com/Edison3060/PLogIt/commit/11656068764852c56afca8c6e74430ad7b2682f1), [JR-202](https://github.com/Edison3060/PLogIt/commit/41a3a25fec5eefb2ec3f3c74f3edeaf5202a6b9b), [JR-203](https://github.com/Edison3060/PLogIt/commit/0dd85d098b9143b5ac06ddb5f3e8af6ba9d97b88), [JR-204](https://github.com/Edison3060/PLogIt/commit/b578b3fb7634bf53740ff14a08c7d7cd2abbdcbb), [JR-205](https://github.com/Edison3060/PLogIt/commit/1c71ffe6226f169d129823ec62d29ea6d9a92dc0), [JR-206](https://github.com/Edison3060/PLogIt/commit/36fa17b18d6c94e47ae2301fd4794e8456ad5b8c), [JR-207](https://github.com/Edison3060/PLogIt/commit/50f20afbf56ef9d04fb8ddf65ac202aa0a247d31), [JR-208](https://github.com/Edison3060/PLogIt/commit/3b873794a7bb6b3e00fc3e063b8e84b4389e524e), [JR-209](https://github.com/Edison3060/PLogIt/commit/349b5ac4563abe0ca6279d486c0865bb73629bca), [JR-210](https://github.com/Edison3060/PLogIt/commit/ea0f50f64944771a1e6c417070abee777dd1d7e0). [Draft stacked PR #36](https://github.com/Edison3060/PLogIt/pull/36) remains open.

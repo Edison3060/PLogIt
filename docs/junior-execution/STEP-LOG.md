@@ -1551,3 +1551,7 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → IN REVIEW.** Reconcile topology verification with production acceptance still open. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-210).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `349b5ac4563abe0ca6279d486c0865bb73629bca`. Reconcile release-readiness and persist the next assignment only if the controller gate permits.
+
+### 2026-11-29T02:06:52.719Z | Session 21 | JR-210 reconciliation
+
+The [push CI](https://github.com/Edison3060/PLogIt/actions/runs/46213968612) and [draft PR CI](https://github.com/Edison3060/PLogIt/actions/runs/46213978830) on `ea0f50f64944771a1e6c417070abee777dd1d7e0` passed backend/Maven PostgreSQL tests, frontend, isolated Compose and paired recovery, Caddy/Compose validation, Semgrep and Trivy. Both runs skipped production CD. The closeout corrects the evidence and UTC columns for the ten Session 21 rows. [Final evidence](SESSION-21-EVIDENCE.md#session-21-closeout).
