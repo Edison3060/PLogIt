@@ -1501,3 +1501,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → IN REVIEW.** Close Phase 10 evidence with release traceability open [Evidence](SESSION-20-EVIDENCE.md#jr-200).
 - Reviewed by Builder Lead. Checkpoint parent `a2261c5dfce8336b621243b41a95d876c0a8d941`. Readiness is READY WITH PROVISIONAL INTEGRATION for the independent Session 21 (JR-201–JR-210). Stack future `work/plogit-phase-11` on the final unmerged Phase 10 branch. Begin only in the next authorized session and use isolated verification for SSH host trust and reverse proxy. Do not deploy or merge the phase.
+
+### 2026-11-29T01:59:16.057Z | Session 21 | JR-201
+
+- **NOT STARTED → IN PROGRESS → IN REVIEW.** Inventory SSH host trust and CD ownership. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-201).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `b0967914dffd55ca2864ce556d66acecf9b73431`. Continue with JR-202.
