@@ -43,3 +43,9 @@ Reviewed `docs/operations/recovery.md`, `scripts/ci-recovery-drill.sh`, `docker-
 **Specify paired recovery and rollback acceptance | DONE**
 
 Compared the workflow and recovery runbook to the promotion invariant. Expected: exact prior release identity, paired checkpoints, restoration record, compatibility assessment, rollback rehearsal and named operator approval. Actual: the runbook and CI drill cover pairing and read-back, and the production deploy workflow rebuilds. No prior production artifacts or operator sign-off were furnished. Approved scope is a rehearsal against disposable restored data. Continue with that rehearsal.
+
+## JR-218
+
+**Rehearse retained fixture images on restored database and media | IN REVIEW**
+
+Run `bash scripts/ci-recovery-drill.sh` from the guarded Compose job. The new `session22_rollback.sh` derives two prior fixture image IDs from current payloads using a fixture-only label and starts those images alongside the original deployment on isolated ports, against the restored database and a fresh attachment volume. Required evidence: retained IDs actually running, health and SPA 200, CSRF login and authenticated attachment bytes matching the source, with the restored manifest unchanged. `bash -n` and `git diff --check` passed locally; that does not execute Docker. This is a fallback rehearsal with the same payload, with real old-release compatibility and operator production approval pending. Continue with preflight denial.

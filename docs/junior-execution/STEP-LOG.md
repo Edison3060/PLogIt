@@ -1604,3 +1604,10 @@ Prior status IN PROGRESS. Checkpoint parent `9bbe42f9be48bc6ac5a0f23d047d8f6b37a
 Recorded DEC-2026-11-29-04 and the reversible isolated approach.
 
 Prior status IN PROGRESS. Checkpoint parent `d493806792a1dfd80a648337c575b3551dbe50cb`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-217) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:09:29Z | Session 22 | JR-218 | IN REVIEW
+
+Wired retained backend and frontend fixture images to the paired isolated restore and required authenticated byte read-back.
+
+Prior status IN PROGRESS. Checkpoint parent `9c6e1ed48abc06c2f71a62b626525d202bb2b3ce`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-218) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
