@@ -49,3 +49,9 @@ Compared the workflow and recovery runbook to the promotion invariant. Expected:
 **Rehearse retained fixture images on restored database and media | IN REVIEW**
 
 Run `bash scripts/ci-recovery-drill.sh` from the guarded Compose job. The new `session22_rollback.sh` derives two prior fixture image IDs from current payloads using a fixture-only label and starts those images alongside the original deployment on isolated ports, against the restored database and a fresh attachment volume. Required evidence: retained IDs actually running, health and SPA 200, CSRF login and authenticated attachment bytes matching the source, with the restored manifest unchanged. `bash -n` and `git diff --check` passed locally; that does not execute Docker. This is a fallback rehearsal with the same payload, with real old-release compatibility and operator production approval pending. Continue with preflight denial.
+
+## JR-219
+
+**Reject missing changed and incompatible rollback inputs | IN REVIEW**
+
+Executed `bash -eu`, sourced only `require_recovery_checkpoint` from `session22_rollback.sh` and exercised the real preflight on scratch files. Valid/repaired archives passed. Missing media, changed media, destructive migration and unknown compatibility returned the expected refusal. `bash -n` passed on both scripts and `git diff --check` passed. Full drill additionally verifies CI candidate container IDs/status and intact backups before creating the restored deployment, with restored SQL equality afterward. No real destructive migration executed. Phase 11 still requires the CI and production records.

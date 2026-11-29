@@ -31,6 +31,32 @@ require_recovery_checkpoint() {
 prior_backend="${project}-rollback-backend"
 prior_frontend="${project}-rollback-frontend"
 volume="${project}-rollback-media"
+
+check_denial() {
+    local archive_dir="$1" migration="$2" expected="$3"
+    local result
+    if result="$(require_recovery_checkpoint "$archive_dir" "$migration" 2>&1)"; then
+        printf 'Unsafe rollback fixture unexpectedly passed.\n' >&2
+        return 1
+    fi
+    test "${result##*$'\n'}" = "$expected"
+    printf '%s\n' "$expected"
+}
+
+require_recovery_checkpoint "$checkpoint" compatible
+before="$(docker inspect -f '{{.Id}} {{.Image}} {{.State.Status}}' plogit-db plogit-backend plogit-frontend)"
+invalid="$checkpoint/invalid-rollback"
+mkdir "$invalid"
+cp "$checkpoint/SHA256SUMS" "$invalid/"
+ln "$checkpoint/database.dump" "$invalid/database.dump"
+check_denial "$invalid" compatible 'Rollback blocked: paired checkpoint did not verify.'
+printf 'different attachment archive\n' > "$invalid/media.tar"
+check_denial "$invalid" compatible 'Rollback blocked: paired checkpoint did not verify.'
+check_denial "$checkpoint" destructive 'Rollback blocked: migration compatibility unapproved.'
+check_denial "$checkpoint" unknown 'Rollback blocked: migration compatibility unapproved.'
+test "$before" = "$(docker inspect -f '{{.Id}} {{.Image}} {{.State.Status}}' plogit-db plogit-backend plogit-frontend)"
+require_recovery_checkpoint "$checkpoint" compatible
+
 docker volume create "$volume" > /dev/null
 cleanup() {
     docker rm -f "$prior_backend" "$prior_frontend" > /dev/null 2>&1 || true
@@ -39,7 +65,6 @@ cleanup() {
 }
 trap cleanup EXIT
 
-require_recovery_checkpoint "$checkpoint" compatible
 for service in backend frontend; do
     current_id="$(docker inspect -f '{{.Image}}' "plogit-$service")"
     test "$current_id" = "$(docker image inspect -f '{{.Id}}' "${project}-$service")"
