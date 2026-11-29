@@ -1597,3 +1597,10 @@ Prior status IN PROGRESS. Checkpoint parent `431f9a3079857e5706dda7661143966a848
 Mapped the documented pairing and rollback safeguards, current CI drill and release provenance. The authenticated production backup and known-good release remain unverified.
 
 Prior status IN PROGRESS. Checkpoint parent `9bbe42f9be48bc6ac5a0f23d047d8f6b37a136d5`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-216) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:08:31Z | Session 22 | JR-217 | DONE
+
+Recorded DEC-2026-11-29-04 and the reversible isolated approach.
+
+Prior status IN PROGRESS. Checkpoint parent `d493806792a1dfd80a648337c575b3551dbe50cb`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-217) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).

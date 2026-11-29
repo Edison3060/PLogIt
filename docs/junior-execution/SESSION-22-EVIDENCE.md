@@ -37,3 +37,9 @@ The agreed four statuses are independent under DEC-2026-11-29-03. Historical mai
 **Inventory rollback and paired recovery ownership | IN REVIEW**
 
 Reviewed `docs/operations/recovery.md`, `scripts/ci-recovery-drill.sh`, `docker-compose.yml`, `README.md` container/CD notes and DEC-2026-11-27-03 and DEC-2026-11-28-05 at starting SHA `39e5f8db419e88294017f62422e99076d4ad0d2e`. The prior green [Phase 11 CI](https://github.com/Edison3060/PLogIt/actions/runs/46213968612) ran a complete synthetic DB/media checkpoint with SQL, byte comparison, runtime restart and failure checks. It did not identify an authorized production rollback target or restore an earlier application artifact. Expected authenticated owner/deployment operator inventory: retained previous source and immutable image refs, paired valid checkpoints, verified migration compatibility, operator authorization and rehearsed runbook. No usable production inventory attached. Continue with acceptance specification.
+
+## JR-217
+
+**Specify paired recovery and rollback acceptance | DONE**
+
+Compared the workflow and recovery runbook to the promotion invariant. Expected: exact prior release identity, paired checkpoints, restoration record, compatibility assessment, rollback rehearsal and named operator approval. Actual: the runbook and CI drill cover pairing and read-back, and the production deploy workflow rebuilds. No prior production artifacts or operator sign-off were furnished. Approved scope is a rehearsal against disposable restored data. Continue with that rehearsal.
