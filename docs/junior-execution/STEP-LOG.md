@@ -1506,3 +1506,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → IN REVIEW.** Inventory SSH host trust and CD ownership. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-201).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `b0967914dffd55ca2864ce556d66acecf9b73431`. Continue with JR-202.
+
+### 2026-11-29T01:59:44.617Z | Session 21 | JR-202
+
+- **NOT STARTED → IN PROGRESS → DONE.** Specify SSH host trust evidence and approval. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-202).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and DECISIONS.md. Checkpoint parent `11656068764852c56afca8c6e74430ad7b2682f1`. Continue with JR-203.
