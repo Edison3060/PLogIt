@@ -214,7 +214,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-206 | Inventory Server topology and reverse proxy | 21 | IN REVIEW | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-206) |
 | JR-207 | Specify Server topology and reverse proxy acceptance | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-207) |
 | JR-208 | Reproduce Server topology and reverse proxy success | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-208) |
-| JR-209 | Reject Server topology and reverse proxy invalid operation | 21 | NOT STARTED | — | — |
+| JR-209 | Reject Server topology and reverse proxy invalid operation | 21 | DONE | 2026-11-29 | [Evidence](SESSION-21-EVIDENCE.md#jr-209) |
 | JR-210 | Close Server topology and reverse proxy verification | 21 | NOT STARTED | — | — |
 | JR-211 | Inventory Live health and source parity | 22 | NOT STARTED | — | — |
 | JR-212 | Specify Live health and source parity acceptance | 22 | NOT STARTED | — | — |

@@ -1541,3 +1541,8 @@ Both candidate CI runs passed their configured validation with production CD ski
 
 - **NOT STARTED → IN PROGRESS → DONE.** Exercise production Compose bindings and Caddy TLS on loopback. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-208).
 - Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence and fixtures/session21_proxy.py. Checkpoint parent `50f20afbf56ef9d04fb8ddf65ac202aa0a247d31`. Continue with JR-209.
+
+### 2026-11-29T02:03:03.430Z | Session 21 | JR-209
+
+- **NOT STARTED → IN PROGRESS → DONE.** Verify release inventory denies unsafe topology evidence. [Expected, observed and reviewer evidence](SESSION-21-EVIDENCE.md#jr-209).
+- Builder Lead reviewed the checkpoint. Paths include the register, log, handoff, evidence. Checkpoint parent `3b873794a7bb6b3e00fc3e063b8e84b4389e524e`. Continue with JR-210.
