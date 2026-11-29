@@ -55,3 +55,9 @@ Run `bash scripts/ci-recovery-drill.sh` from the guarded Compose job. The new `s
 **Reject missing changed and incompatible rollback inputs | IN REVIEW**
 
 Executed `bash -eu`, sourced only `require_recovery_checkpoint` from `session22_rollback.sh` and exercised the real preflight on scratch files. Valid/repaired archives passed. Missing media, changed media, destructive migration and unknown compatibility returned the expected refusal. `bash -n` passed on both scripts and `git diff --check` passed. Full drill additionally verifies CI candidate container IDs/status and intact backups before creating the restored deployment, with restored SQL equality afterward. No real destructive migration executed. Phase 11 still requires the CI and production records.
+
+## JR-220
+
+**Record Phase 11 release and rollback gate | IN REVIEW**
+
+Reviewed JR-201 through JR-220 and DEC-2026-11-29-01 through -04. The phase exit requires authenticated production host identity and observable behavior, an independently proven prior production artifact and rehearsed rollback, operator sign-off and mandatory green CI. Prior evidence covers isolated SSH/Caddy and paired data. Session 22 local rule tests cover fresh/mismatched/stale HTTP inputs and checksum/compatibility rejection. The first local scratch command failed because /tmp was unavailable in this runtime. Rerunning with mktemp inside the workspace exited 0 and passed all six checksum/compatibility cases. The new Compose and retained-image runtime results need reconciliation on the exact Session 22 checkpoint. Keep production and merge on hold. Continue independently to Phase 12 only after persisting and reviewing all ten assessments.
