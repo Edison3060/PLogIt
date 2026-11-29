@@ -218,13 +218,13 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-210 | Close Server topology and reverse proxy verification | 21 | IN REVIEW | [Evidence](SESSION-21-EVIDENCE.md#jr-210) | 2026-11-29T02:06:52.719Z |
 | JR-211 | Inventory Live health and source parity | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-211) | 2026-11-29 |
 | JR-212 | Specify Live health and source parity acceptance | 22 | DONE | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-212) | 2026-11-29 |
-| JR-213 | Reproduce Live health and source parity success | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-213) | 2026-11-29 |
-| JR-214 | Reject Live health and source parity invalid operation | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-214) | 2026-11-29 |
+| JR-213 | Reproduce Live health and source parity success | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
+| JR-214 | Reject Live health and source parity invalid operation | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
 | JR-215 | Close Live health and source parity verification | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-215) | 2026-11-29 |
 | JR-216 | Inventory Rollback and recovery approval | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-216) | 2026-11-29 |
 | JR-217 | Specify Rollback and recovery approval acceptance | 22 | DONE | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-217) | 2026-11-29 |
 | JR-218 | Reproduce Rollback and recovery approval success | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-218) | 2026-11-29 |
-| JR-219 | Reject Rollback and recovery approval invalid operation | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-219) | 2026-11-29 |
+| JR-219 | Reject Rollback and recovery approval invalid operation | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
 | JR-220 | Close Rollback and recovery approval verification | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) | 2026-11-29 |
 | JR-221 | Inventory Real legacy evidence fixture | 23 | NOT STARTED | — | — |
 | JR-222 | Specify Real legacy evidence fixture acceptance | 23 | NOT STARTED | — | — |

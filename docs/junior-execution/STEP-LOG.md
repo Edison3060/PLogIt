@@ -1632,3 +1632,23 @@ Prior status IN PROGRESS. Checkpoint parent `5606980ae8b8bd6ac227bdc3211c27e7324
 Both exact-candidate runs passed parity and the rollback preflight denials. The first retained-image health request encountered a TCP reset during startup. Added bounded retries for startup health and the SPA.
 
 Prior status IN REVIEW. Checkpoint parent `91f9b97ba5cf3311645b2c7c8e53a4471980e65b`. Lead performed review directly. See [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) for commands, expected and observed results and next action. [Draft Phase 11 PR #36](https://github.com/Edison3060/PLogIt/pull/36).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-213 CI reconciliation | DONE
+
+Checkout SHA, both running image IDs, trusted hostname-valid TLS, fresh 200/UP and real login, identity and engagement read passed. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). Branch test SHA `66b70e6b1070777c05dfe5408f5459222be333e9`. See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-214 CI reconciliation | DONE
+
+Wrong checkout, swapped image IDs, 503 health, stale health, untrusted issuer and wrong hostname were rejected. Original running image IDs and the authenticated session survived. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). Branch test SHA `66b70e6b1070777c05dfe5408f5459222be333e9`. See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-219 CI reconciliation | DONE
+
+Missing media, modified archive, destructive and unknown migration classification were rejected before the fallback deployment. The candidate containers remained unchanged and restored manifest still matched. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). Branch test SHA `66b70e6b1070777c05dfe5408f5459222be333e9`. See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### 2026-11-29T14:17:45Z | Session 22 | JR-218 and JR-220 CI reconciliation | IN REVIEW
+
+The isolated retained-image fallback and authenticated attachment read passed. Actual previous production artifacts, compatibility and written operator approval remain open. Review all Phase 11 JRs and preserve the draft PR. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
