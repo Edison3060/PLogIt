@@ -220,7 +220,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-212 | Specify Live health and source parity acceptance | 22 | DONE | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-212) | 2026-11-29 |
 | JR-213 | Reproduce Live health and source parity success | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-213) | 2026-11-29 |
 | JR-214 | Reject Live health and source parity invalid operation | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-214) | 2026-11-29 |
-| JR-215 | Close Live health and source parity verification | 22 | NOT STARTED | — | — |
+| JR-215 | Close Live health and source parity verification | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-215) | 2026-11-29 |
 | JR-216 | Inventory Rollback and recovery approval | 22 | NOT STARTED | — | — |
 | JR-217 | Specify Rollback and recovery approval acceptance | 22 | NOT STARTED | — | — |
 | JR-218 | Reproduce Rollback and recovery approval success | 22 | NOT STARTED | — | — |

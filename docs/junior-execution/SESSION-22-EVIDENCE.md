@@ -25,3 +25,9 @@ Run `python3 docs/junior-execution/fixtures/session22_parity.py` after the Compo
 **Reject wrong revision unhealthy and stale HTTPS | IN REVIEW**
 
 Local `python3 -B` with `runpy.run_path` on `session22_parity.py`, followed by one fresh response and four direct calls, exited 0. A stale SHA and swapped image IDs failed revision parity, HTTP 503 failed availability and an old health timestamp failed freshness. Initial import with the hyphenated path as a package failed before exercising assertions, corrected by `runpy`. CI exercises the failures across TLS where applicable, including an untrusted issuer and the wrong SAN target. Final health, session and original IDs must match. CI results pending. No production calls. Continue to parity closeout.
+
+## JR-215
+
+**Close release parity with live attribution pending | IN REVIEW**
+
+The agreed four statuses are independent under DEC-2026-11-29-03. Historical main CI failed and its CD job was skipped. The prior Phase 11 validation passed with CD skipped. Local rule tests covered positive/negative classification and the executable fixture requires current CI. No operator-provided production identity, hostname observation, deployment record or backend/frontend running-image attestation. Builder Lead fixture review is complete. Deployment operator and owner sign-off absent. Keep draft #36 stacked on #33. Continue independently to recovery.
