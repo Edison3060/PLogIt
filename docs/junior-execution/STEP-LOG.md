@@ -1688,3 +1688,12 @@ Reviewed by the Builder Lead. Checkpoint parent `abe22a54880c06b377a4c1b13b7c0d4
 Entered IN PROGRESS. The authenticated direct controller rejected truncated valid serializer output with INVALID_JSON, and producer-emitted duplicate UUIDs with DUPLICATE_LOG_ID. The foreign auditor could not submit to the original trusted scope (ACCESS_DENIED). Counts in import batches, sources, source digests, batch-source links, attempts, findings and finding-source links remained zero. Two submissions of the same accepted fixture reused the same one-row source and one batch, wrote two distinct authenticated attempt receipts and created zero findings. JDBC in an isolated PostgreSQL cluster verified the rows. This covers sequential duplicate replay and malformed input. Concurrent replay and protected HTTP transport were outside this run.
 
 Reviewed by the Builder Lead. Checkpoint parent `162f3fd41f7caad18a8bcf688877714514c2dbc1`.
+
+
+### Session 23 JR-225
+
+2026-11-30T02:07:38.100Z | IN REVIEW | Record conditional interoperability and legacy blocker
+
+Entered IN PROGRESS. Array-valued serializer output passed the direct scoped upload, exact replay and malformed-input checks. Genuine nullable output still fails before persistence, so the whole legacy contract is not ready for sign-off. Compatible fixture SHA-256 `caed844d7f2842b35f5bff91ed2d4bfc39da40d47fbbf9bb640869828221dd9f`. Nullable fixture SHA-256 `bd07afa8df0b18a2b40ecd32863835c4e573732e58a70711a328908a14254e9c`. The exporter and consumer runtime code were verified without change. Only the producer integration test and synthetic evidence were added. Reverting those artifacts requires no database rollback. JudgeIt owner compatibility and privacy review and protected HTTP acceptance remain pending. Continue independently with provenance checks.
+
+Reviewed by the Builder Lead. Checkpoint parent `7c724f155ac99375362b72d2373e86e6aa699e29`.
