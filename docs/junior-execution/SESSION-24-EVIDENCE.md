@@ -55,3 +55,9 @@ Added `SESSION-24-RELEASE-HANDOFF.md` with branch/proposed PRs, tested evidence,
 Replay the written assignment in a fresh worktree.
 
 From a detached fresh worktree of `b3b64c1c64d19ccc2d2f8a0b63337f1ebb1297f5`, ran `python3 docs/junior-execution/fixtures/session24_verify_handoff.py HandoffVerification.test_new_reader_resumes_first_unassessed_final_jr -v` under Python 3.12.14. The fresh reader found one ordered entry for each of 240 original JRs, resolved all linked local evidence paths, preserved earlier JR-223 review and matched JR-238 to the saved resume assignment. The additional interruption fixture retained an earlier review and found JR-238 IN PROGRESS before later unstarted steps. One test passed, exit 0. This simulates a new reader without using prior conversation.
+
+## JR-239
+
+Verify incomplete release evidence stays blocked.
+
+From clean checkpoint `49ddf4522328fcd4b1e945aded7e54ab90a6598d`, ran `python3 docs/junior-execution/fixtures/session24_verify_handoff.py HandoffVerification.test_missing_release_evidence_remains_blocked -v`. The declared live evidence held release and the nine omission, false and unknown synthetic cases each returned BLOCKED. Supplying all fixture inputs yielded review eligibility only. Python reported one test passed, exit 0. `git diff --exit-code` confirmed no tracked mutation. The fixture tests the written release decision and never calls GitHub mutations, production or either application's database.
