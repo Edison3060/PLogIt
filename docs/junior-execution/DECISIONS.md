@@ -344,3 +344,8 @@ Keep build validation, deployment result, HTTPS reachability and live verificati
 ### DEC-2026-11-29-04 | JR-217 and JR-220 | Recovery and rollback acceptance
 
 Require a known-good prior source SHA and immutable backend and frontend artifact IDs, a paired database and attachment checkpoint with independently stored checksums, proof of restored evidence and authenticated reads, migration compatibility review, an isolated cutover rehearsal, and the deployment operator's written production approval. Preserve the current deployment and volumes until cutover is accepted. Missing or mismatched archives, destructive or unknown migration compatibility and missing approval keep production promotion held. Session 22 rehearses the previous-image path against disposable restored DB/media; an image derived from the same application payload with a separate fixture identity proves mechanics only. The PLogIt owner and deployment operator own the production artifacts, signed approval, recovery objectives, retention, access and fallback decision. Continue independent development with the Phase 11 PR draft.
+
+
+### DEC-2026-11-30-01 | JR-222 | Exact unversioned consumer compatibility
+
+Keep exporting the established unversioned JSON. Verify array-valued and nullable files as emitted by PLogIt. If JudgeIt still refuses nullable collections, the recommended compatibility change belongs to JudgeIt, with original raw evidence retained. JudgeIt owner approval is pending. Changing producer wire values needs separate PLogIt owner approval. A sanitized test dataset is suitable for isolated checks. Release use and evidence disclosure require the relevant app, privacy and operations approvals.

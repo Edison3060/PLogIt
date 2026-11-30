@@ -1661,3 +1661,12 @@ The isolated retained-image fallback and authenticated attachment read passed. A
 Entered IN PROGRESS. PLogIt `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` owns `ExportService`, `JsonReportStrategy`, and `ExportIntegrationTest`, including the legacy serializer fixture and leader endpoint audit. JudgeIt `3017ee22db2e53ceadbc64c96f9dee4e5a284897` owns `LegacyPLogItParser` (`994df722a4d0da16d2676fbc606ff6d1eaa892a1`), `ImportController` (`3f6b13b0392f3bd0b54db83891f73711275a8010`), `ImportUploadTest` (`29f510817097568d797fa6b4ece64227af3451c0`), and its provisional legacy schema. Compared the canonical paths with the suite and PLogIt specs and the previous INT-001 evidence. Export and isolated import adapters exist. The July evidence-pack proposal and JudgeIt-authored source-shaped sample establish neither the endpoint output nor a protected deployed import. Static inspection completed. No code change or runtime claim. PLogIt and JudgeIt owners review their sides.
 
 Reviewed by the Builder Lead. Checkpoint parent `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e`.
+
+
+### Session 23 JR-222
+
+2026-11-30T02:04:18.786Z | DONE | Specify exact legacy JSON acceptance
+
+Entered IN PROGRESS. The leader POST `/api/engagements/{id}/export` with `{"format":"JSON"}` returns the current unversioned JSON with approved logs by default and optional previously exported logs. The full received bytes, including `null` optional lists and original UUIDs, are the acceptance input. The JudgeIt server supplies tenant, client, destination engagement and trusted issuer plus producer engagement ID. Expect an authorized scoped receipt with received-file digest, selected and omitted counts, filename-only media caveat, immutable source UUIDs and repeat-file reuse. The reader and provisional schema expect list values for scope targets and tags. See the decision record for the retained discrepancy and approval owner.
+
+Reviewed by the Builder Lead. Checkpoint parent `214ebfc02b20975cd73bc76c20ab653db978c76f`.
