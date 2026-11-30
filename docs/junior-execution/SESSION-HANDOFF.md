@@ -1338,3 +1338,7 @@ Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75
 ## Session 23 final handoff
 
 **READY WITH PROVISIONAL INTEGRATION** for Session 24, JR-231–JR-240, on `work/plogit-phase-12` above unmerged Phase 11 [#36](https://github.com/Edison3060/PLogIt/pull/36). JR-221/222/224/226/227/229 DONE. JR-223/225/228/230 IN REVIEW. All ten individual checkpoints are in [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). Latest reconciliation parent `320970461a466c75f9a0cfe4f24f88f9d0d4a76f`. [Push CI](https://github.com/Edison3060/PLogIt/actions/runs/46339316327) and [stacked PR CI](https://github.com/Edison3060/PLogIt/actions/runs/46339321888) passed the tested change at `954194f23c693fd9309aa179ab01cf36680841e0`, including 170 backend and 25 frontend tests, Compose, Semgrep, Trivy and proxy validation. Production CD skipped. The local direct-controller PostgreSQL replay preserved the PLogIt UUID and isolated source records. Nullable fields still reject. [Reproduction and limits](SESSION-23-EVIDENCE.md#session-23-closeout). Carry INT-001 and DEC-2026-11-30-01/02, Phase 11 production provenance and approvals, and remaining release gates. The controller owns the live assignment. Begin with JR-231 only in the next authorized session.
+
+### Session 24 after JR-231
+
+JR-231 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-231). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-232 specifies the evidence acceptance criteria.
