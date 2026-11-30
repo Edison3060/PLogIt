@@ -226,7 +226,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-218 | Reproduce Rollback and recovery approval success | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-218) | 2026-11-29 |
 | JR-219 | Reject Rollback and recovery approval invalid operation | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
 | JR-220 | Close Rollback and recovery approval verification | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) | 2026-11-29 |
-| JR-221 | Inventory Real legacy evidence fixture | 23 | NOT STARTED | — | — |
+| JR-221 | Inventory Real legacy evidence fixture | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-221) | 2026-11-30 |
 | JR-222 | Specify Real legacy evidence fixture acceptance | 23 | NOT STARTED | — | — |
 | JR-223 | Reproduce Real legacy evidence fixture success | 23 | NOT STARTED | — | — |
 | JR-224 | Reject Real legacy evidence fixture invalid operation | 23 | NOT STARTED | — | — |

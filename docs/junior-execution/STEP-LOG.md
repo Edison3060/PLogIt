@@ -1652,3 +1652,12 @@ Missing media, modified archive, destructive and unknown migration classificatio
 ### 2026-11-29T14:17:45Z | Session 22 | JR-218 and JR-220 CI reconciliation | IN REVIEW
 
 The isolated retained-image fallback and authenticated attachment read passed. Actual previous production artifacts, compatibility and written operator approval remain open. Review all Phase 11 JRs and preserve the draft PR. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### Session 23 JR-221
+
+2026-11-30T02:04:06.187Z | DONE | Map the current exporter and consumer
+
+Entered IN PROGRESS. PLogIt `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` owns `ExportService`, `JsonReportStrategy`, and `ExportIntegrationTest`, including the legacy serializer fixture and leader endpoint audit. JudgeIt `3017ee22db2e53ceadbc64c96f9dee4e5a284897` owns `LegacyPLogItParser` (`994df722a4d0da16d2676fbc606ff6d1eaa892a1`), `ImportController` (`3f6b13b0392f3bd0b54db83891f73711275a8010`), `ImportUploadTest` (`29f510817097568d797fa6b4ece64227af3451c0`), and its provisional legacy schema. Compared the canonical paths with the suite and PLogIt specs and the previous INT-001 evidence. Export and isolated import adapters exist. The July evidence-pack proposal and JudgeIt-authored source-shaped sample establish neither the endpoint output nor a protected deployed import. Static inspection completed. No code change or runtime claim. PLogIt and JudgeIt owners review their sides.
+
+Reviewed by the Builder Lead. Checkpoint parent `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e`.
