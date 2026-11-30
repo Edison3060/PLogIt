@@ -1715,3 +1715,12 @@ Reviewed by the Builder Lead. Checkpoint parent `ddd9a5ada04a4e0a9e73e1ea87db0d9
 Entered IN PROGRESS. The original PLogIt UUID and bytes-derived digest must survive the handoff. The JudgeIt source is scoped by server-resolved tenant, client, engagement, issuer and the original UUID. Import creates evidence rather than a finding. Any later audited finding uses its own UUID and scope, and any source link must use the matching composite key. Current JudgeIt adapters and test tables implement these controls in isolated verification. Production tenant and issuer binding require sign-off. The same bytes replayed under a different trusted scope currently return a generic scope conflict with no source IDs or evidence. A future digest privacy policy must account for the caller observing a conflict if they already possess the exact file.
 
 Reviewed by the Builder Lead. Checkpoint parent `7762bb64af1440acbae78b60ad09ddb52f816c11`.
+
+
+### Session 23 JR-228
+
+2026-11-30T02:09:09.402Z | IN REVIEW | Trace original UUID through import and finding reference
+
+Entered IN PROGRESS. The exact array-valued producer file retained original source UUID `00000000-0000-4000-8000-000000000001` in the authorized upload receipt, scoped evidence detail and PostgreSQL. The digest matched the received bytes. An explicit separate test-schema insert linked that source UUID to an independently generated finding UUID. Import made no finding. Added and ran the reproducible Java/Bash harness with pinned JudgeIt blob hashes (exit 0). Full acceptance remains IN REVIEW because nullable producer files do not reach persisted provenance and the consumer test invokes the real controller directly rather than deployed HTTP.
+
+Reviewed by the Builder Lead. Checkpoint parent `d92a3dae4fa41f44e77396818d0b14afef65a1a8`.

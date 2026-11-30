@@ -233,7 +233,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-225 | Close Real legacy evidence fixture verification | 23 | IN REVIEW | [Step log](STEP-LOG.md#session-23-jr-225) | 2026-11-30 |
 | JR-226 | Inventory Identity and cross-tenant provenance | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-226) | 2026-11-30 |
 | JR-227 | Specify Identity and cross-tenant provenance acceptance | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-227) | 2026-11-30 |
-| JR-228 | Reproduce Identity and cross-tenant provenance success | 23 | NOT STARTED | — | — |
+| JR-228 | Reproduce Identity and cross-tenant provenance success | 23 | IN REVIEW | [Step log](STEP-LOG.md#session-23-jr-228) | 2026-11-30 |
 | JR-229 | Reject Identity and cross-tenant provenance invalid operation | 23 | NOT STARTED | — | — |
 | JR-230 | Close Identity and cross-tenant provenance verification | 23 | NOT STARTED | — | — |
 | JR-231 | Inventory Full app regression and security gate | 24 | NOT STARTED | — | — |
