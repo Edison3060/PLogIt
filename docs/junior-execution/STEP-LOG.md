@@ -1818,3 +1818,11 @@ Builder Lead reviewed this checkpoint. PR #37. Parent `908b8126bb6d8bf1a19ea6146
 Entered IN PROGRESS. The mirrored `Project Info/HANDOFF.md` preserves July deployment and stack claims with a later rebaseline notice. `Project Info/08-junior-execution-roadmap/PROGRESS-TRACKER.md` is a template whose 12 rows still say NOT STARTED. On Phase 12 baseline `fcf8590639f57c947adf7b1e9bdae79aa1fab669` the canonical `STEP-REGISTER.md` contains all 240 original IDs and `STEP-LOG.md` and `SESSION-HANDOFF.md` own actual outcomes. The controller branch owns assignment. Phase 12 release state and rollback support are traceable to PR #37, the GitHub runs and `SESSION-22-EVIDENCE.md`. Builder Lead owns verification records. Maintainer and operator own phase and release decisions. Historic copies are preserved.
 
 Builder Lead reviewed this checkpoint. PR #37. Parent `712e9471be0c4e68700825682adc152201003b3a`. JR-237 records the required live handoff fields.
+
+### Session 24 JR-237
+
+2026-11-30T18:12:31.522Z | DONE | Specify and write final handoff acceptance
+
+Entered IN PROGRESS. Added `SESSION-24-RELEASE-HANDOFF.md` with branch/proposed PRs, tested evidence, deployment and rollback records, open decisions and an exact resume procedure. Verified GitHub status for PRs #20 through #37 and latest observed main push CI. The live step register distinguishes accepted JR evidence from phase and production approval. The handoff requires evidence from the deployment operator, app owners and Privacy before reconsidering blocked release. DEC-2026-11-30-04 records acceptance criteria.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `73220bf12d972afb87a697e9d55618f0b3ba9290`. JR-238 verifies that a fresh reader can resume JR-238 from the saved records.

@@ -1366,3 +1366,7 @@ JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE. [Evidence](SESS
 ### Session 24 after JR-236
 
 JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-236). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-237 records the required live handoff fields.
+
+### Session 24 after JR-237
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR-237 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-237). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-238 verifies that a fresh reader can resume JR-238 from the saved records.
