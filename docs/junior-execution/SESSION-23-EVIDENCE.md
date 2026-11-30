@@ -24,3 +24,12 @@ The same serializer with array-valued targets and null tags returned `INVALID_TA
 Java 21.0.13.1 and PostgreSQL 17.12. `bash -n scripts/test-session-23-legacy-handoff.sh` and the full runner exited 0. An earlier scratch attempt used a Unix socket path unavailable in the environment and was corrected to a TCP-only disposable listener. The scratch Java compiler invocation also initially rejected a wildcard classpath. The committed runner supplies an explicit jar list. Local full Maven dependency resolution failed through direct DNS and remained in dependency resolution through a loopback mirror. Independent GitHub CI is the full PLogIt regression.
 
 Protected JudgeIt HTTP, production issuer/tenant binding, privacy approval, handling of nullable legacy fields and phase acceptance remain open. INT-001 stays provisional. No runtime application or production migration changed.
+
+
+## Session 23 closeout
+
+[Push CI 46339316327](https://github.com/Edison3060/PLogIt/actions/runs/46339316327) and [stacked PR CI 46339321888](https://github.com/Edison3060/PLogIt/actions/runs/46339321888) completed successfully against the assessed change head `954194f23c693fd9309aa179ab01cf36680841e0`. Maven `mvn -B clean verify` passed all 170 backend tests on Java 21 and PostgreSQL 16.16, including all 18 export tests, with zero failures, errors or skips. Frontend lint, build and 25 tests passed. Isolated Compose liveness and failure probes, HTTPS health and paired data/media recovery, production proxy validation, Semgrep and all blocking Trivy filesystem and final image checks passed. Production CD was skipped.
+
+The initial Semgrep finding in the disposable harness was corrected with fixed SQL and a JDBC search path. The real serializer-to-controller replay passed again with the same checked-in file digests. The controller selects the next increment after persistence.
+
+**READY WITH PROVISIONAL INTEGRATION** for independent Session 24 (JR-231–JR-240) on `work/plogit-phase-12`. Phase 11 acceptance and production approval remain open. INT-001 remains provisional for exact nullable legacy inputs, protected JudgeIt HTTP, trusted scope and privacy sign-off. [Phase 12 PR #37](https://github.com/Edison3060/PLogIt/pull/37) remains draft and stacked above unmerged #36. Stop before JR-231.
