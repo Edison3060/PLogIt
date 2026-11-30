@@ -1358,3 +1358,7 @@ JR-231 DONE, JR-232 DONE, JR-233 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-233)
 ### Session 24 after JR-234
 
 JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-234). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-235 reconciles success and denial and records rollback.
+
+### Session 24 after JR-235
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-235). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-236 inventories handoff and progress authority.

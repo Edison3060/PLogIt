@@ -31,3 +31,9 @@ Exact [push CI 46481022211](https://github.com/Edison3060/PLogIt/actions/runs/46
 Verify failure blocks validation and deployment.
 
 Ran the two exact manifest guards from the corrected workflow in empty disposable directories with Bash. Both returned exit 1 and identified the absent file. Each returned exit 0 once its manifest existed. Ran exact `npm run lint` in a synthetic package with no lint script. npm 11.19.1 returned exit 1 and printed `Missing script`, while the package was the only file left. Examined actual main push [42213981592](https://github.com/Edison3060/PLogIt/actions/runs/42213981592): mandatory backend image Trivy failed, overall CI failed and CD was skipped. The discarded synthetic Semgrep fixture [46152779031](https://github.com/Edison3060/PLogIt/actions/runs/46152779031) also exited 1 and was never merged. The assessed workflow still requires all six successful jobs and `main` for CD. The positive isolated HTTP run at assessed SHA verified denied operations did not create engagement or attachment records. This session neither triggered main nor used production credentials.
+
+## JR-235
+
+Close regression gate with reviewed CI correction.
+
+Builder Lead reviewed the workflow correction against the six required push jobs at `4d4f8b024dbce84786b8eb102e7774555cc060de`, the local absent-input fixture and the historical actual main failed-check denial. `git diff --check fcf8590 HEAD` passed. There are no runtime, persistence, authorization, evidence privacy or unversioned export changes. If needed, revert only the CI change on the phase branch and rerun mandatory validation before review. A passing build does not authorize deployment. Final-head CI, stacked phase and release approval remain required before promotion. DEC-2026-11-30-03 records reviewer scope.
