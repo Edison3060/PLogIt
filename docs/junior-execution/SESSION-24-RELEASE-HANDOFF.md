@@ -1,6 +1,6 @@
 # PLogIt release review handoff
 
-**Resume assignment** JR-240
+**Resume assignment** COMPLETE
 
 The [controller](https://github.com/Edison3060/PLogIt/blob/control/session-state/docs/junior-execution/SESSION-CONTROL.md) selects the numbered session. The [step register](STEP-REGISTER.md) records every original JR, and the [step log](STEP-LOG.md) gives its checkpoint and evidence. Use the latest GitHub branch head for `work/plogit-phase-12`. Its draft [PR #37](https://github.com/Edison3060/PLogIt/pull/37) stacks on unmerged [PR #36](https://github.com/Edison3060/PLogIt/pull/36). [Session 24 evidence](SESSION-24-EVIDENCE.md) records the tested revision and limitations.
 
@@ -9,6 +9,12 @@ The [controller](https://github.com/Edison3060/PLogIt/blob/control/session-state
 1. Read the controller and check the run claim before writing. Check the actual branch and compare the register with the newest Session 24 entry in the step log.
 2. While Session 24 is active, resume its first `NOT STARTED` or `IN PROGRESS` JR. For each `IN REVIEW` or `BLOCKED` JR, follow its evidence link before marking anything accepted.
 3. If the controller is COMPLETE, no numbered assignment remains. Keep release acceptance open and take new work only under separate authorization. For Phase 12, the first integration review is [JR-223](SESSION-23-EVIDENCE.md#jr-223) and the final provenance review is JR-230.
+
+## Assessed roadmap work
+
+JR-231–JR-240 are DONE for their scoped regression and handoff acceptance. The full register contains 200 DONE and 40 IN REVIEW. The phase's JR-221/222/224/226/227/229 are DONE and JR-223/225/228/230 remain IN REVIEW. The release and phase merge remain blocked.
+
+Push [CI 46481022211](https://github.com/Edison3060/PLogIt/actions/runs/46481022211) checked out `4d4f8b024dbce84786b8eb102e7774555cc060de` and passed all six validation jobs. Draft [PR CI 46481032609](https://github.com/Edison3060/PLogIt/actions/runs/46481032609) validated merge checkout `6ef65c2a058928f008a0426e3f362a689a00b3b6`. Both skipped CD. Final branch CI is tracked on PR #37. [Validation and local replay](SESSION-24-EVIDENCE.md).
 
 ## Outstanding proposed PRs
 

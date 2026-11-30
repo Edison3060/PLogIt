@@ -1378,3 +1378,7 @@ JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR
 ### Session 24 after JR-239
 
 JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR-237 DONE, JR-238 DONE, JR-239 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-239). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-240 runs both handoff cases and closes the numbered roadmap while retaining release holds.
+
+### Session 24 after JR-240
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR-237 DONE, JR-238 DONE, JR-239 DONE, JR-240 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-240). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). All numbered assignments are assessed. Reconcile final head, then persist COMPLETE on the control branch. Keep release blocked pending external evidence and approval.
