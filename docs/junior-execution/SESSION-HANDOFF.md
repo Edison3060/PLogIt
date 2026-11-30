@@ -1342,3 +1342,7 @@ Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75
 ### Session 24 after JR-231
 
 JR-231 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-231). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-232 specifies the evidence acceptance criteria.
+
+### Session 24 after JR-232
+
+JR-231 DONE, JR-232 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-232). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-233 applies the CI correction and starts an exact-revision run.

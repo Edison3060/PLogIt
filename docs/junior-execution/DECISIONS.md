@@ -354,3 +354,7 @@ Keep exporting the established unversioned JSON. Verify array-valued and nullabl
 ### DEC-2026-11-30-02 | JR-227 | Scoped source provenance
 
 Retain source UUID, original file digest and distinct finding identity. Use the existing server-owned scope in isolated tests and preserve separate databases and one-way offline exchange. The JudgeIt owner and Privacy must approve trusted issuer/engagement binding, conflict visibility and raw evidence handling before operational use. No contract or permission change was approved.
+
+### DEC-2026-11-30-03 | JR-232 / JR-235 | Exact revision and fail-closed regression
+
+The existing workflow conditionally skips Maven or frontend steps if a manifest goes missing and permits a missing lint script. Require both manifest files and run every project command, including lint. Preserve the named dependencies, scans, branch restriction and production preflight. A release review requires the actual checkout SHA, run event and six validation job outcomes, plus command and result logs for Maven, npm lint/build/Vitest, isolated HTTP and scanners. Use push CI for direct checkout proof and record any PR merge SHA separately. Backend and frontend absence are hard failures. Builder Lead approved this workflow-only correction for the draft branch. Phase and production approval remain with the repository owner and deployment operator. [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds), consulted 2026-11-30 UTC.
