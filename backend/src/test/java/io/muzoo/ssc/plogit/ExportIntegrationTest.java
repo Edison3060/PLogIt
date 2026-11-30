@@ -88,7 +88,15 @@ class ExportIntegrationTest extends IntegrationTestBase {
         Engagement otherEngagement = createEngagement(leader);
         LogEntry unrelated = createLog(otherEngagement, leader, ReviewState.APPROVED);
 
+        engagement.setInScopeTargets(List.of("example.invalid"));
+        engagementRepository.save(engagement);
+        approved.setTags(List.of("synthetic"));
+        logRepository.save(approved);
+
         JsonNode first = jsonResponse(requestExport(engagement, leader, "{\"format\":\"JSON\"}"));
+        assertFalse(first.has("schemaVersion"));
+        assertEquals(jsonMapper.readTree("[\"example.invalid\"]"), first.path("inScopeTargets"));
+        assertEquals(jsonMapper.readTree("[\"synthetic\"]"), first.path("logs").get(0).path("tags"));
         assertEquals(4, first.path("totalLogCount").asInt());
         assertEquals(List.of(approved.getId().toString()), exportedIds(first));
         assertEquals("APPROVED", first.path("logs").get(0).path("reviewState").asText());
@@ -105,6 +113,7 @@ class ExportIntegrationTest extends IntegrationTestBase {
         assertEquals(List.of(approved.getId().toString(), exported.getId().toString()), exportedIds(repeated));
         assertEquals("EXPORTED", repeated.path("logs").get(0).path("reviewState").asText());
         assertEquals("EXPORTED", repeated.path("logs").get(1).path("reviewState").asText());
+        assertTrue(repeated.path("logs").get(1).path("tags").isNull());
         assertEquals(ReviewState.DRAFT, persistedState(draft));
         assertEquals(ReviewState.SUBMITTED, persistedState(submitted));
         assertEquals(ReviewState.EXPORTED, persistedState(approved));

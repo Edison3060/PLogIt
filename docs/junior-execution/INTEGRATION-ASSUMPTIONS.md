@@ -91,3 +91,8 @@ The browser exercised existing local PDF, CSV and unversioned JSON export on syn
 ### INT-001 | PROVISIONAL | Session 19 dependency verification
 
 The Boot candidate ran the existing synthetic unversioned JSON fixture and export authorization tests, and the Node candidate retained the same frontend lockfile. These regressions preserve the local producer evidence. Exact legacy nullable targets and tags still require authorized JudgeIt consumer reconciliation. No new one-way format was introduced. [Session 19](SESSION-19-EVIDENCE.md#jr-183).
+
+
+### INT-001 | PROVISIONAL | Session 23 exact serializer replay
+
+PLogIt phase baseline `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` and JudgeIt `3017ee22db2e53ceadbc64c96f9dee4e5a284897` were used. Array-valued target/tag inputs imported unchanged through the scoped consumer on disposable PostgreSQL. Nullable alternatives still reject without writes. This is conditional local interoperability. Retain legacy bytes and decide the JudgeIt compatibility rule, issuer binding, privacy and media policy before release. [JR-223](STEP-LOG.md#session-23-jr-223).

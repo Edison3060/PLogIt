@@ -1670,3 +1670,12 @@ Reviewed by the Builder Lead. Checkpoint parent `d6fa5fcf9339fa34326af66ef9ea2c7
 Entered IN PROGRESS. The leader POST `/api/engagements/{id}/export` with `{"format":"JSON"}` returns the current unversioned JSON with approved logs by default and optional previously exported logs. The full received bytes, including `null` optional lists and original UUIDs, are the acceptance input. The JudgeIt server supplies tenant, client, destination engagement and trusted issuer plus producer engagement ID. Expect an authorized scoped receipt with received-file digest, selected and omitted counts, filename-only media caveat, immutable source UUIDs and repeat-file reuse. The reader and provisional schema expect list values for scope targets and tags. See the decision record for the retained discrepancy and approval owner.
 
 Reviewed by the Builder Lead. Checkpoint parent `214ebfc02b20975cd73bc76c20ab653db978c76f`.
+
+
+### Session 23 JR-223
+
+2026-11-30T02:07:05.744Z | IN REVIEW | Replay exact PLogIt serializer output in JudgeIt
+
+Entered IN PROGRESS. Used the unchanged PLogIt JsonReportStrategy with synthetic report data and passed its byte array unchanged to authenticated JudgeIt ImportController.upload on disposable PostgreSQL 17.12 using V1 plus test V2–V4. An array-valued fixture imported with one new source and one omitted, filename-only media and UUID `00000000-0000-4000-8000-000000000001`. The nullable fixture matched the existing PLogIt regression tree and was rejected with INVALID_TARGETS. A separate producer-generated array-targets/null-tags variant returned INVALID_TAGS. The two checked-in files are raw synthetic serializer output. The direct controller test uses a server-bound auditor with CSRF and does not start a JudgeIt HTTP listener. Extended the PLogIt endpoint regression to check arrays, null tags and no schemaVersion. CI for that test and exact legacy coverage remain open.
+
+Reviewed by the Builder Lead. Checkpoint parent `abe22a54880c06b377a4c1b13b7c0d447099acfa`.
