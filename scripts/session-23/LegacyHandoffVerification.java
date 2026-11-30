@@ -30,7 +30,7 @@ public class LegacyHandoffVerification {
     static final Instant EXPORTED = Instant.parse("2026-11-01T13:00:00Z");
     static final JsonMapper JSON = JsonMapper.builder().build();
     static final JsonReportStrategy PRODUCER = new JsonReportStrategy(JSON);
-    static final String SCHEMA = "judgeit_ci_" + UUID.randomUUID().toString().replace("-", "");
+    static final String SCHEMA = "judgeit_ci_00000000000000000000000000000023";
 
     static byte[] export(List<String> targets, List<String> tags, String title, boolean duplicate) {
         var image = new EngagementReportData.ImageAttachment("sample.png", "image/png", new byte[] {1, 2, 3});
@@ -63,9 +63,9 @@ public class LegacyHandoffVerification {
     static Actor seed(JdbcTemplate database, SessionRegistry sessions, SessionMutationGate gate,
                       Map<UUID, Principal> principals) {
         UUID org = UUID.randomUUID(), client = UUID.randomUUID(), engagement = UUID.randomUUID();
-        database.update("INSERT INTO " + SCHEMA + ".ci_organizations VALUES (?)", org);
-        database.update("INSERT INTO " + SCHEMA + ".ci_clients VALUES (?, ?)", org, client);
-        database.update("INSERT INTO " + SCHEMA + ".ci_engagements VALUES (?, ?, ?)", org, client, engagement);
+        database.update("INSERT INTO ci_organizations VALUES (?)", org);
+        database.update("INSERT INTO ci_clients VALUES (?, ?)", org, client);
+        database.update("INSERT INTO ci_engagements VALUES (?, ?, ?)", org, client, engagement);
         UUID actor = UUID.randomUUID();
         principals.put(actor, new Principal(org, Role.AUDITOR, Set.of(client), Set.of(engagement)));
         String token = sessions.issue(new SessionRegistry.Identity(actor, org)).token();
@@ -78,9 +78,17 @@ public class LegacyHandoffVerification {
     }
 
     static List<Long> counts(JdbcTemplate db) {
-        return List.of("ci_import_batches", "ci_source_logs", "ci_import_source_digests",
-                "ci_import_batch_sources", "ci_import_attempts", "ci_findings", "ci_finding_source_links")
-                .stream().map(table -> db.queryForObject("SELECT count(*) FROM " + SCHEMA + "." + table, Long.class)).toList();
+        return db.queryForList("""
+                SELECT total FROM (VALUES
+                    (1, (SELECT count(*) FROM ci_import_batches)),
+                    (2, (SELECT count(*) FROM ci_source_logs)),
+                    (3, (SELECT count(*) FROM ci_import_source_digests)),
+                    (4, (SELECT count(*) FROM ci_import_batch_sources)),
+                    (5, (SELECT count(*) FROM ci_import_attempts)),
+                    (6, (SELECT count(*) FROM ci_findings)),
+                    (7, (SELECT count(*) FROM ci_finding_source_links))
+                ) counts(position, total) ORDER BY position
+                """, Long.class);
     }
 
     public static void main(String[] args) throws Exception {
@@ -97,13 +105,14 @@ public class LegacyHandoffVerification {
         var dataSource = new PGSimpleDataSource();
         dataSource.setURL("jdbc:postgresql://127.0.0.1:" + Integer.parseInt(args[0]) + "/postgres");
         dataSource.setUser("session23_fixture");
-        var db = new JdbcTemplate(dataSource);
         try (var connection = dataSource.getConnection(); var s = connection.createStatement()) {
-            s.execute("CREATE SCHEMA " + SCHEMA);
-            s.execute("SET search_path TO " + SCHEMA);
+            s.execute("CREATE SCHEMA judgeit_ci_00000000000000000000000000000023");
+            connection.setSchema(SCHEMA);
             for (int i = 2; i < args.length; i++) s.execute(Files.readString(Path.of(args[i])));
         }
 
+        dataSource.setCurrentSchema(SCHEMA);
+        var db = new JdbcTemplate(dataSource);
         var clock = Clock.fixed(EXPORTED, ZoneOffset.UTC);
         var sessions = new SessionRegistry(clock, Duration.ofMinutes(5));
         var gate = new SessionMutationGate(sessions, clock);
@@ -164,14 +173,14 @@ public class LegacyHandoffVerification {
         System.out.println("SCOPE_REPLAY_CONTENT_CONFLICT_AND_FOREIGN_READ_DENIED COLLIDING_UUID_SCOPES_DISTINCT");
 
         UUID finding = UUID.randomUUID();
-        db.update("INSERT INTO " + SCHEMA + ".ci_findings VALUES (?, ?, ?, ?)",
+        db.update("INSERT INTO ci_findings VALUES (?, ?, ?, ?)",
                 a.scope().organizationId(), a.scope().clientId(), finding, "Synthetic finding");
-        db.update("INSERT INTO " + SCHEMA + ".ci_finding_source_links VALUES (?, ?, ?, ?, ?, ?)",
+        db.update("INSERT INTO ci_finding_source_links VALUES (?, ?, ?, ?, ?, ?)",
                 a.scope().organizationId(), a.scope().clientId(), finding, a.scope().engagementId(),
                 a.scope().issuerNamespace(), SOURCE);
         require(!finding.equals(SOURCE), "finding identity unexpectedly equals the source UUID");
-        require(db.queryForObject("SELECT f.source_log_id FROM " + SCHEMA
-                + ".ci_finding_source_links f WHERE f.finding_id=?", UUID.class, finding).equals(SOURCE),
+        require(db.queryForObject("SELECT source_log_id FROM ci_finding_source_links WHERE finding_id=?",
+                UUID.class, finding).equals(SOURCE),
                 "link did not retain the producer UUID");
         System.out.println("EXPLICIT_TEST_SCHEMA_FINDING_LINK_RETAINS_DISTINCT_IDS");
     }

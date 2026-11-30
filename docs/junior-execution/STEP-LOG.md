@@ -1742,3 +1742,12 @@ Reviewed by the Builder Lead. Checkpoint parent `fd3de4f778f35951ec282878e88feb5
 Entered IN PROGRESS. All ten steps have individually persisted assessments. The array-valued exact-byte, malformed, duplicate, tenant and identity checks passed in the isolated producer/consumer runner. Nullable input and deployment-grade integration remain open, so the complete original gate is IN REVIEW. The test and fixtures can be reverted without runtime or database rollback. Run and reconcile Phase 12 CI at the assessed code before controller closeout. Keep Phase 12 stacked above unaccepted Phase 11 and preserve the Phase 11 approvals, INT-001 and no-production boundary. Independent application regression can proceed once local verification and controller persistence are complete.
 
 Reviewed by the Builder Lead. Checkpoint parent `061818bc58dacadd8bcad76761fa2b3b6348a44e`.
+
+
+### Session 23 JR-230
+
+2026-11-30T02:11:16.696Z | IN REVIEW | Use fixed SQL in disposable provenance verification
+
+The [first Phase 12 scanner run](https://github.com/Edison3060/PLogIt/actions/runs/46339124778/job/141586336457) flagged a concatenated schema identifier in the disposable finding-link check. Reworked the runner to use a fixed schema in the fresh loopback cluster, a configured JDBC search path and literal SQL with bound values. The exact serializer-to-controller replay, denied requests, database count checks and distinct finding linkage all passed again (exit 0). CI and release gates remain active.
+
+Reviewed by the Builder Lead. Checkpoint parent `fc22abc9c9f4b3ce29df8e34cdc78c54d3633e43`.
