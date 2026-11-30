@@ -1319,3 +1319,8 @@ Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75
 ### Session 23 after JR-229
 
 Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE, JR-228 IN REVIEW, JR-229 DONE. [Latest evidence](STEP-LOG.md#session-23-jr-229). Continue at JR-230. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-230
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE, JR-228 IN REVIEW, JR-229 DONE, JR-230 IN REVIEW. [Latest evidence](STEP-LOG.md#session-23-jr-230). Reconcile CI and controller before starting any further work. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
