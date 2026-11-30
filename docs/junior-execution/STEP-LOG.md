@@ -1697,3 +1697,12 @@ Reviewed by the Builder Lead. Checkpoint parent `162f3fd41f7caad18a8bcf688877714
 Entered IN PROGRESS. Array-valued serializer output passed the direct scoped upload, exact replay and malformed-input checks. Genuine nullable output still fails before persistence, so the whole legacy contract is not ready for sign-off. Compatible fixture SHA-256 `caed844d7f2842b35f5bff91ed2d4bfc39da40d47fbbf9bb640869828221dd9f`. Nullable fixture SHA-256 `bd07afa8df0b18a2b40ecd32863835c4e573732e58a70711a328908a14254e9c`. The exporter and consumer runtime code were verified without change. Only the producer integration test and synthetic evidence were added. Reverting those artifacts requires no database rollback. JudgeIt owner compatibility and privacy review and protected HTTP acceptance remain pending. Continue independently with provenance checks.
 
 Reviewed by the Builder Lead. Checkpoint parent `7c724f155ac99375362b72d2373e86e6aa699e29`.
+
+
+### Session 23 JR-226
+
+2026-11-30T02:07:54.366Z | DONE | Map source UUID and destination finding ownership
+
+Entered IN PROGRESS. PLogIt `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` maps the stored UUID through ExportService.buildReportData to JsonReportStrategy without re-keying. JudgeIt `3017ee22db2e53ceadbc64c96f9dee4e5a284897` keeps source identity in ci_source_logs, immutable digests and batch links keyed by organization, client, engagement, issuer and source UUID. The V2 test schema (`cb4d9b8707192b48841bb46a3d30c58bb54fdfce`) has a distinct ci_findings key and scoped foreign keys from ci_finding_source_links. ImportRepository (`7f0d8d4bf7db2585a2cd40b5bcbe10f9a0befc9f`) imports evidence, and EvidenceController resolves detail after authorization. JudgeIt ImportUploadTest, ImportJournalHostileTest and ProvisionalDomainPersistenceTest cover the scoped adapter and provisional migrations. Deployed tenant binding is unverified. No code change for inventory. The respective app owners own each boundary.
+
+Reviewed by the Builder Lead. Checkpoint parent `ddd9a5ada04a4e0a9e73e1ea87db0d9f7d6218e5`.
