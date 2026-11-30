@@ -229,7 +229,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-221 | Inventory Real legacy evidence fixture | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-221) | 2026-11-30 |
 | JR-222 | Specify Real legacy evidence fixture acceptance | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-222) | 2026-11-30 |
 | JR-223 | Reproduce Real legacy evidence fixture success | 23 | IN REVIEW | [Step log](STEP-LOG.md#session-23-jr-223) | 2026-11-30 |
-| JR-224 | Reject Real legacy evidence fixture invalid operation | 23 | NOT STARTED | — | — |
+| JR-224 | Reject Real legacy evidence fixture invalid operation | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-224) | 2026-11-30 |
 | JR-225 | Close Real legacy evidence fixture verification | 23 | NOT STARTED | — | — |
 | JR-226 | Inventory Identity and cross-tenant provenance | 23 | NOT STARTED | — | — |
 | JR-227 | Specify Identity and cross-tenant provenance acceptance | 23 | NOT STARTED | — | — |

@@ -1679,3 +1679,12 @@ Reviewed by the Builder Lead. Checkpoint parent `214ebfc02b20975cd73bc76c20ab653
 Entered IN PROGRESS. Used the unchanged PLogIt JsonReportStrategy with synthetic report data and passed its byte array unchanged to authenticated JudgeIt ImportController.upload on disposable PostgreSQL 17.12 using V1 plus test V2–V4. An array-valued fixture imported with one new source and one omitted, filename-only media and UUID `00000000-0000-4000-8000-000000000001`. The nullable fixture matched the existing PLogIt regression tree and was rejected with INVALID_TARGETS. A separate producer-generated array-targets/null-tags variant returned INVALID_TAGS. The two checked-in files are raw synthetic serializer output. The direct controller test uses a server-bound auditor with CSRF and does not start a JudgeIt HTTP listener. Extended the PLogIt endpoint regression to check arrays, null tags and no schemaVersion. CI for that test and exact legacy coverage remain open.
 
 Reviewed by the Builder Lead. Checkpoint parent `abe22a54880c06b377a4c1b13b7c0d447099acfa`.
+
+
+### Session 23 JR-224
+
+2026-11-30T02:07:19.726Z | DONE | Verify malformed and duplicate input leaves no findings
+
+Entered IN PROGRESS. The authenticated direct controller rejected truncated valid serializer output with INVALID_JSON, and producer-emitted duplicate UUIDs with DUPLICATE_LOG_ID. The foreign auditor could not submit to the original trusted scope (ACCESS_DENIED). Counts in import batches, sources, source digests, batch-source links, attempts, findings and finding-source links remained zero. Two submissions of the same accepted fixture reused the same one-row source and one batch, wrote two distinct authenticated attempt receipts and created zero findings. JDBC in an isolated PostgreSQL cluster verified the rows. This covers sequential duplicate replay and malformed input. Concurrent replay and protected HTTP transport were outside this run.
+
+Reviewed by the Builder Lead. Checkpoint parent `162f3fd41f7caad18a8bcf688877714514c2dbc1`.
