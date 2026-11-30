@@ -1652,3 +1652,201 @@ Missing media, modified archive, destructive and unknown migration classificatio
 ### 2026-11-29T14:17:45Z | Session 22 | JR-218 and JR-220 CI reconciliation | IN REVIEW
 
 The isolated retained-image fallback and authenticated attachment read passed. Actual previous production artifacts, compatibility and written operator approval remain open. Review all Phase 11 JRs and preserve the draft PR. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287). See [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### Session 23 JR-221
+
+2026-11-30T02:04:06.187Z | DONE | Map the current exporter and consumer
+
+Entered IN PROGRESS. PLogIt `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` owns `ExportService`, `JsonReportStrategy`, and `ExportIntegrationTest`, including the legacy serializer fixture and leader endpoint audit. JudgeIt `3017ee22db2e53ceadbc64c96f9dee4e5a284897` owns `LegacyPLogItParser` (`994df722a4d0da16d2676fbc606ff6d1eaa892a1`), `ImportController` (`3f6b13b0392f3bd0b54db83891f73711275a8010`), `ImportUploadTest` (`29f510817097568d797fa6b4ece64227af3451c0`), and its provisional legacy schema. Compared the canonical paths with the suite and PLogIt specs and the previous INT-001 evidence. Export and isolated import adapters exist. The July evidence-pack proposal and JudgeIt-authored source-shaped sample establish neither the endpoint output nor a protected deployed import. Static inspection completed. No code change or runtime claim. PLogIt and JudgeIt owners review their sides.
+
+Reviewed by the Builder Lead. Checkpoint parent `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e`.
+
+
+### Session 23 JR-222
+
+2026-11-30T02:04:18.786Z | DONE | Specify exact legacy JSON acceptance
+
+Entered IN PROGRESS. The leader POST `/api/engagements/{id}/export` with `{"format":"JSON"}` returns the current unversioned JSON with approved logs by default and optional previously exported logs. The full received bytes, including `null` optional lists and original UUIDs, are the acceptance input. The JudgeIt server supplies tenant, client, destination engagement and trusted issuer plus producer engagement ID. Expect an authorized scoped receipt with received-file digest, selected and omitted counts, filename-only media caveat, immutable source UUIDs and repeat-file reuse. The reader and provisional schema expect list values for scope targets and tags. See the decision record for the retained discrepancy and approval owner.
+
+Reviewed by the Builder Lead. Checkpoint parent `214ebfc02b20975cd73bc76c20ab653db978c76f`.
+
+
+### Session 23 JR-223
+
+2026-11-30T02:07:05.744Z | IN REVIEW | Replay exact PLogIt serializer output in JudgeIt
+
+Entered IN PROGRESS. Used the unchanged PLogIt JsonReportStrategy with synthetic report data and passed its byte array unchanged to authenticated JudgeIt ImportController.upload on disposable PostgreSQL 17.12 using V1 plus test V2–V4. An array-valued fixture imported with one new source and one omitted, filename-only media and UUID `00000000-0000-4000-8000-000000000001`. The nullable fixture matched the existing PLogIt regression tree and was rejected with INVALID_TARGETS. A separate producer-generated array-targets/null-tags variant returned INVALID_TAGS. The two checked-in files are raw synthetic serializer output. The direct controller test uses a server-bound auditor with CSRF and does not start a JudgeIt HTTP listener. Extended the PLogIt endpoint regression to check arrays, null tags and no schemaVersion. CI for that test and exact legacy coverage remain open.
+
+Reviewed by the Builder Lead. Checkpoint parent `abe22a54880c06b377a4c1b13b7c0d447099acfa`.
+
+
+### Session 23 JR-224
+
+2026-11-30T02:07:19.726Z | DONE | Verify malformed and duplicate input leaves no findings
+
+Entered IN PROGRESS. The authenticated direct controller rejected truncated valid serializer output with INVALID_JSON, and producer-emitted duplicate UUIDs with DUPLICATE_LOG_ID. The foreign auditor could not submit to the original trusted scope (ACCESS_DENIED). Counts in import batches, sources, source digests, batch-source links, attempts, findings and finding-source links remained zero. Two submissions of the same accepted fixture reused the same one-row source and one batch, wrote two distinct authenticated attempt receipts and created zero findings. JDBC in an isolated PostgreSQL cluster verified the rows. This covers sequential duplicate replay and malformed input. Concurrent replay and protected HTTP transport were outside this run.
+
+Reviewed by the Builder Lead. Checkpoint parent `162f3fd41f7caad18a8bcf688877714514c2dbc1`.
+
+
+### Session 23 JR-225
+
+2026-11-30T02:07:38.100Z | IN REVIEW | Record conditional interoperability and legacy blocker
+
+Entered IN PROGRESS. Array-valued serializer output passed the direct scoped upload, exact replay and malformed-input checks. Genuine nullable output still fails before persistence, so the whole legacy contract is not ready for sign-off. Compatible fixture SHA-256 `caed844d7f2842b35f5bff91ed2d4bfc39da40d47fbbf9bb640869828221dd9f`. Nullable fixture SHA-256 `bd07afa8df0b18a2b40ecd32863835c4e573732e58a70711a328908a14254e9c`. The exporter and consumer runtime code were verified without change. Only the producer integration test and synthetic evidence were added. Reverting those artifacts requires no database rollback. JudgeIt owner compatibility and privacy review and protected HTTP acceptance remain pending. Continue independently with provenance checks.
+
+Reviewed by the Builder Lead. Checkpoint parent `7c724f155ac99375362b72d2373e86e6aa699e29`.
+
+
+### Session 23 JR-226
+
+2026-11-30T02:07:54.366Z | DONE | Map source UUID and destination finding ownership
+
+Entered IN PROGRESS. PLogIt `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` maps the stored UUID through ExportService.buildReportData to JsonReportStrategy without re-keying. JudgeIt `3017ee22db2e53ceadbc64c96f9dee4e5a284897` keeps source identity in ci_source_logs, immutable digests and batch links keyed by organization, client, engagement, issuer and source UUID. The V2 test schema (`cb4d9b8707192b48841bb46a3d30c58bb54fdfce`) has a distinct ci_findings key and scoped foreign keys from ci_finding_source_links. ImportRepository (`7f0d8d4bf7db2585a2cd40b5bcbe10f9a0befc9f`) imports evidence, and EvidenceController resolves detail after authorization. JudgeIt ImportUploadTest, ImportJournalHostileTest and ProvisionalDomainPersistenceTest cover the scoped adapter and provisional migrations. Deployed tenant binding is unverified. No code change for inventory. The respective app owners own each boundary.
+
+Reviewed by the Builder Lead. Checkpoint parent `ddd9a5ada04a4e0a9e73e1ea87db0d9f7d6218e5`.
+
+
+### Session 23 JR-227
+
+2026-11-30T02:07:57.595Z | DONE | Specify immutable scoped provenance acceptance
+
+Entered IN PROGRESS. The original PLogIt UUID and bytes-derived digest must survive the handoff. The JudgeIt source is scoped by server-resolved tenant, client, engagement, issuer and the original UUID. Import creates evidence rather than a finding. Any later audited finding uses its own UUID and scope, and any source link must use the matching composite key. Current JudgeIt adapters and test tables implement these controls in isolated verification. Production tenant and issuer binding require sign-off. The same bytes replayed under a different trusted scope currently return a generic scope conflict with no source IDs or evidence. A future digest privacy policy must account for the caller observing a conflict if they already possess the exact file.
+
+Reviewed by the Builder Lead. Checkpoint parent `7762bb64af1440acbae78b60ad09ddb52f816c11`.
+
+
+### Session 23 JR-228
+
+2026-11-30T02:09:09.402Z | IN REVIEW | Trace original UUID through import and finding reference
+
+Entered IN PROGRESS. The exact array-valued producer file retained original source UUID `00000000-0000-4000-8000-000000000001` in the authorized upload receipt, scoped evidence detail and PostgreSQL. The digest matched the received bytes. An explicit separate test-schema insert linked that source UUID to an independently generated finding UUID. Import made no finding. Added and ran the reproducible Java/Bash harness with pinned JudgeIt blob hashes (exit 0). Full acceptance remains IN REVIEW because nullable producer files do not reach persisted provenance and the consumer test invokes the real controller directly rather than deployed HTTP.
+
+Reviewed by the Builder Lead. Checkpoint parent `d92a3dae4fa41f44e77396818d0b14afef65a1a8`.
+
+
+### Session 23 JR-229
+
+2026-11-30T02:09:27.088Z | DONE | Verify scoped replay and UUID conflict isolation
+
+Entered IN PROGRESS. Two auditor identities were bound to different server-resolved organizations, clients and engagements. Identical bytes replayed under the second scope returned IMPORT_SCOPE_CONFLICT. Changed bytes reusing the UUID in the first scope returned IMPORT_CONTENT_CONFLICT. A foreign actor reading the original scope received ACCESS_DENIED and reading that UUID in their empty scope received NOT_FOUND. Counts stayed one batch, one source and one digest, one link, two authenticated attempts and zero findings before and after denials. A distinct file carrying the same UUID under the second trusted scope retained its own title and batch, leaving the first title intact. The result was two independent source rows. The generic exact replay error can reveal conflict to a caller who already holds the file. Production policy around that signal is pending under DEC-2026-11-30-02.
+
+Reviewed by the Builder Lead. Checkpoint parent `fd3de4f778f35951ec282878e88feb5b9d856933`.
+
+
+### Session 23 JR-230
+
+2026-11-30T02:09:29.914Z | IN REVIEW | Close provenance assessment and retain release gates
+
+Entered IN PROGRESS. All ten steps have individually persisted assessments. The array-valued exact-byte, malformed, duplicate, tenant and identity checks passed in the isolated producer/consumer runner. Nullable input and deployment-grade integration remain open, so the complete original gate is IN REVIEW. The test and fixtures can be reverted without runtime or database rollback. Run and reconcile Phase 12 CI at the assessed code before controller closeout. Keep Phase 12 stacked above unaccepted Phase 11 and preserve the Phase 11 approvals, INT-001 and no-production boundary. Independent application regression can proceed once local verification and controller persistence are complete.
+
+Reviewed by the Builder Lead. Checkpoint parent `061818bc58dacadd8bcad76761fa2b3b6348a44e`.
+
+
+### Session 23 JR-230
+
+2026-11-30T02:11:16.696Z | IN REVIEW | Use fixed SQL in disposable provenance verification
+
+The [first Phase 12 scanner run](https://github.com/Edison3060/PLogIt/actions/runs/46339124778/job/141586336457) flagged a concatenated schema identifier in the disposable finding-link check. Reworked the runner to use a fixed schema in the fresh loopback cluster, a configured JDBC search path and literal SQL with bound values. The exact serializer-to-controller replay, denied requests, database count checks and distinct finding linkage all passed again (exit 0). CI and release gates remain active.
+
+Reviewed by the Builder Lead. Checkpoint parent `fc22abc9c9f4b3ce29df8e34cdc78c54d3633e43`.
+
+
+### Session 23 JR-230
+
+2026-11-30T02:15:19.824Z | IN REVIEW | Reconcile passing Phase 12 CI and save Session 23 handoff
+
+[Push CI 46339316327](https://github.com/Edison3060/PLogIt/actions/runs/46339316327) and [stacked PR CI 46339321888](https://github.com/Edison3060/PLogIt/actions/runs/46339321888) completed successfully against the assessed change head `954194f23c693fd9309aa179ab01cf36680841e0`. Maven `mvn -B clean verify` passed all 170 backend tests on Java 21 and PostgreSQL 16.16, including all 18 export tests, with zero failures, errors or skips. Frontend lint, build and 25 tests passed. Isolated Compose liveness and failure probes, HTTPS health and paired data/media recovery, production proxy validation, Semgrep and all blocking Trivy filesystem and final image checks passed. Production CD was skipped.
+
+JR-221/222/224/226/227/229 DONE. JR-223/225/228/230 IN REVIEW. READY WITH PROVISIONAL INTEGRATION for independent Session 24 (JR-231–JR-240) on `work/plogit-phase-12`. Phase 11 acceptance and production approval remain open. INT-001 remains provisional for exact nullable legacy inputs, protected JudgeIt HTTP, trusted scope and privacy sign-off. [Phase 12 PR #37](https://github.com/Edison3060/PLogIt/pull/37) remains draft and stacked above unmerged #36. Stop before JR-231.
+
+Reviewed by the Builder Lead. Checkpoint parent `954194f23c693fd9309aa179ab01cf36680841e0`.
+
+### Session 24 JR-231
+
+2026-11-30T18:07:59.389Z | DONE | Map full application regression and release gates
+
+Entered IN PROGRESS. The canonical Phase 12 baseline is `fcf8590639f57c947adf7b1e9bdae79aa1fab669`. `.github/workflows/ci.yml` owns Maven verification, npm lint/build/Vitest, isolated Compose, Semgrep blocking findings, Trivy filesystem and both runtime images, proxy validation and the main-only CD job with all six prerequisites. `SecurityConfig` owns session and CSRF enforcement. `AuthCsrfIntegrationTest`, `EngagementAuthzIntegrationTest`, `LogAuthzIntegrationTest` and `ExportIntegrationTest` assert denial and protection of persisted logs and audit evidence. `scripts/ci-compose-smoke.sh` invokes `scripts/ci-auth-smoke.sh` against disposable PostgreSQL. The package defines lint, build and test. Found that missing project files could skip validation steps and lint used `--if-present`. The exact baseline push run [46339765662](https://github.com/Edison3060/PLogIt/actions/runs/46339765662) failed Compose on a Maven Central HTTP 429. The [PR run 46339771549](https://github.com/Edison3060/PLogIt/actions/runs/46339771549) passed against its merge checkout. July planning documents describe historical snapshots. The repository maintainer owns the workflow and the Builder Lead reviewed this inventory. There was no application change.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `fcf8590639f57c947adf7b1e9bdae79aa1fab669`. JR-232 specifies the evidence acceptance criteria.
+
+### Session 24 JR-232
+
+2026-11-30T18:08:12.013Z | DONE | Specify exact revision and mandatory exit criteria
+
+Entered IN PROGRESS. DEC-2026-11-30-03 defines the gate evidence and approves a CI-only correction within the bounded session. The evidence input identifies the checkout SHA, workflow trigger, job names and conclusions, commands and redacted logs. The six validation jobs must pass and every required backend and frontend command must execute. Missing manifests or lint must fail. CD stays main-only with its existing dependencies and preflight. A failed, skipped or missing mandatory validation holds release. The maintainer owns approval of the phase candidate and the deployment operator owns production proof. On a validation branch CD is expected to be skipped.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `7f250cbf95c2642d3d5310a1c6db88717842ee23`. JR-233 applies the CI correction and starts an exact-revision run.
+
+### Session 24 JR-233
+
+2026-11-30T18:08:25.087Z | IN PROGRESS | Require manifests and frontend lint in CI
+
+Entered IN PROGRESS. The previous checkout could report green while required build or test steps were skipped. Made required manifests fail explicitly and made lint mandatory in `.github/workflows/ci.yml`. The commit starts branch CI with the full existing job set. Test outcome will be recorded after the run finishes.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `e3268f77adc9bda178b97e2028f4e841fb2b9c42`. Wait for and inspect exact push CI. Keep the stacked PR draft.
+
+### Session 24 JR-233
+
+2026-11-30T18:11:57.487Z | DONE | Record passing exact revision regression
+
+Exact [push CI 46481022211](https://github.com/Edison3060/PLogIt/actions/runs/46481022211) completed successfully at checkout `4d4f8b024dbce84786b8eb102e7774555cc060de`. `mvn -B clean verify` passed 170 tests, including 18 export tests, on Temurin 21.0.13.1 and PostgreSQL 16.16 with zero failures, errors or skips. `npm ci`, `npm run lint`, `npm run build` and `npm test` passed. Vitest reported 25 tests in seven files. All 6 required jobs succeeded. Semgrep reported zero findings. Trivy 0.76.1 passed the blocking source and both runtime-image scans. Proxy, isolated Compose HTTP registration/login, CSRF denials with stable engagement count, logout/replay, upload denial without rows or files, trusted HTTPS and paired recovery all passed. CD was skipped. The local npm sequence also exited 0 on Node 24.22.3 and npm 11.19.1 with 25 tests. Proof consists of CI job logs and synthetic server fixtures.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `4d4f8b024dbce84786b8eb102e7774555cc060de`. JR-234 checks denial and release hold.
+
+### Session 24 JR-234
+
+2026-11-30T18:12:01.797Z | DONE | Verify failure blocks validation and deployment
+
+Entered IN PROGRESS. Ran the two exact manifest guards from the corrected workflow in empty disposable directories with Bash. Both returned exit 1 and identified the absent file. Each returned exit 0 once its manifest existed. Ran exact `npm run lint` in a synthetic package with no lint script. npm 11.19.1 returned exit 1 and printed `Missing script`, while the package was the only file left. Examined actual main push [42213981592](https://github.com/Edison3060/PLogIt/actions/runs/42213981592): mandatory backend image Trivy failed, overall CI failed and CD was skipped. The discarded synthetic Semgrep fixture [46152779031](https://github.com/Edison3060/PLogIt/actions/runs/46152779031) also exited 1 and was never merged. The assessed workflow still requires all six successful jobs and `main` for CD. The positive isolated HTTP run at assessed SHA verified denied operations did not create engagement or attachment records. This session neither triggered main nor used production credentials.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `50445f386bfa4c3a3b0de481819aa5af313b7a5b`. JR-235 reconciles success and denial and records rollback.
+
+### Session 24 JR-235
+
+2026-11-30T18:12:06.023Z | DONE | Close regression gate with reviewed CI correction
+
+Entered IN PROGRESS. Builder Lead reviewed the workflow correction against the six required push jobs at `4d4f8b024dbce84786b8eb102e7774555cc060de`, the local absent-input fixture and the historical actual main failed-check denial. `git diff --check fcf8590 HEAD` passed. There are no runtime, persistence, authorization, evidence privacy or unversioned export changes. If needed, revert only the CI change on the phase branch and rerun mandatory validation before review. A passing build does not authorize deployment. Final-head CI, stacked phase and release approval remain required before promotion. DEC-2026-11-30-03 records reviewer scope.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `908b8126bb6d8bf1a19ea6146a947217711a0339`. JR-236 inventories handoff and progress authority.
+
+### Session 24 JR-236
+
+2026-11-30T18:12:26.982Z | DONE | Map live progress and historical planning references
+
+Entered IN PROGRESS. The mirrored `Project Info/HANDOFF.md` preserves July deployment and stack claims with a later rebaseline notice. `Project Info/08-junior-execution-roadmap/PROGRESS-TRACKER.md` is a template whose 12 rows still say NOT STARTED. On Phase 12 baseline `fcf8590639f57c947adf7b1e9bdae79aa1fab669` the canonical `STEP-REGISTER.md` contains all 240 original IDs and `STEP-LOG.md` and `SESSION-HANDOFF.md` own actual outcomes. The controller branch owns assignment. Phase 12 release state and rollback support are traceable to PR #37, the GitHub runs and `SESSION-22-EVIDENCE.md`. Builder Lead owns verification records. Maintainer and operator own phase and release decisions. Historic copies are preserved.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `712e9471be0c4e68700825682adc152201003b3a`. JR-237 records the required live handoff fields.
+
+### Session 24 JR-237
+
+2026-11-30T18:12:31.522Z | DONE | Specify and write final handoff acceptance
+
+Entered IN PROGRESS. Added `SESSION-24-RELEASE-HANDOFF.md` with branch/proposed PRs, tested evidence, deployment and rollback records, open decisions and an exact resume procedure. Verified GitHub status for PRs #20 through #37 and latest observed main push CI. The live step register distinguishes accepted JR evidence from phase and production approval. The handoff requires evidence from the deployment operator, app owners and Privacy before reconsidering blocked release. DEC-2026-11-30-04 records acceptance criteria.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `73220bf12d972afb87a697e9d55618f0b3ba9290`. JR-238 verifies that a fresh reader can resume JR-238 from the saved records.
+
+### Session 24 JR-238
+
+2026-11-30T18:13:01.924Z | DONE | Replay the written assignment in a fresh worktree
+
+Entered IN PROGRESS. From a detached fresh worktree of `b3b64c1c64d19ccc2d2f8a0b63337f1ebb1297f5`, ran `python3 docs/junior-execution/fixtures/session24_verify_handoff.py HandoffVerification.test_new_reader_resumes_first_unassessed_final_jr -v` under Python 3.12.14. The fresh reader found one ordered entry for each of 240 original JRs, resolved all linked local evidence paths, preserved earlier JR-223 review and matched JR-238 to the saved resume assignment. The additional interruption fixture retained an earlier review and found JR-238 IN PROGRESS before later unstarted steps. One test passed, exit 0. This simulates a new reader without using prior conversation.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `b3b64c1c64d19ccc2d2f8a0b63337f1ebb1297f5`. JR-239 exercises missing release evidence against the written handoff.
+
+### Session 24 JR-239
+
+2026-11-30T18:13:31.202Z | DONE | Verify incomplete release evidence stays blocked
+
+Entered IN PROGRESS. From clean checkpoint `49ddf4522328fcd4b1e945aded7e54ab90a6598d`, ran `python3 docs/junior-execution/fixtures/session24_verify_handoff.py HandoffVerification.test_missing_release_evidence_remains_blocked -v`. The declared live evidence held release and the nine omission, false and unknown synthetic cases each returned BLOCKED. Supplying all fixture inputs yielded review eligibility only. Python reported one test passed, exit 0. `git diff --exit-code` confirmed no tracked mutation. The fixture tests the written release decision and never calls GitHub mutations, production or either application's database.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `49ddf4522328fcd4b1e945aded7e54ab90a6598d`. JR-240 runs both handoff cases and closes the numbered roadmap while retaining release holds.
+
+### Session 24 JR-240
+
+2026-11-30T18:14:08.252Z | DONE | Close final JR and retain phase release holds
+
+Entered IN PROGRESS. Both written handoff fixtures passed (`python3 docs/junior-execution/fixtures/session24_verify_handoff.py -v`, Python 3.12.14, two tests, exit 0) against the preceding reviewed checkpoint `d8e512781633ce8e72716f3f0205cc912531ef85`. `git diff --check fcf8590 HEAD` passed and differences after the tested workflow SHA are evidence docs and the test fixture. Direct push CI 46481022211 validated `4d4f8b024dbce84786b8eb102e7774555cc060de`. PR CI 46481032609 passed all six jobs at merge SHA `6ef65c2a058928f008a0426e3f362a689a00b3b6`. Both skipped CD. Review of the full Phase 12 gate leaves JR-223/225/228/230 IN REVIEW because exact nullable fields, guarded JudgeIt HTTP and production privacy/issuer acceptance remain open. Phase 11 acceptance and authenticated production parity, rollback and release authorization also remain open. Builder Lead sign-off covers local scoped steps. Owner and deployment operator release sign-off are pending. PR #37 stays draft and unmerged. See the release handoff and DEC-2026-11-30-03/04 for rollback and next authorized action.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `d8e512781633ce8e72716f3f0205cc912531ef85`. All numbered assignments are assessed. Reconcile final head, then persist COMPLETE on the control branch. Keep release blocked pending external evidence and approval.

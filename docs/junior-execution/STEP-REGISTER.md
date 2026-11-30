@@ -226,23 +226,23 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-218 | Reproduce Rollback and recovery approval success | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-218) | 2026-11-29 |
 | JR-219 | Reject Rollback and recovery approval invalid operation | 22 | DONE | [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout) | 2026-11-29T14:17:45Z |
 | JR-220 | Close Rollback and recovery approval verification | 22 | IN REVIEW | [Session 22 evidence](SESSION-22-EVIDENCE.md#jr-220) | 2026-11-29 |
-| JR-221 | Inventory Real legacy evidence fixture | 23 | NOT STARTED | — | — |
-| JR-222 | Specify Real legacy evidence fixture acceptance | 23 | NOT STARTED | — | — |
-| JR-223 | Reproduce Real legacy evidence fixture success | 23 | NOT STARTED | — | — |
-| JR-224 | Reject Real legacy evidence fixture invalid operation | 23 | NOT STARTED | — | — |
-| JR-225 | Close Real legacy evidence fixture verification | 23 | NOT STARTED | — | — |
-| JR-226 | Inventory Identity and cross-tenant provenance | 23 | NOT STARTED | — | — |
-| JR-227 | Specify Identity and cross-tenant provenance acceptance | 23 | NOT STARTED | — | — |
-| JR-228 | Reproduce Identity and cross-tenant provenance success | 23 | NOT STARTED | — | — |
-| JR-229 | Reject Identity and cross-tenant provenance invalid operation | 23 | NOT STARTED | — | — |
-| JR-230 | Close Identity and cross-tenant provenance verification | 23 | NOT STARTED | — | — |
-| JR-231 | Inventory Full app regression and security gate | 24 | NOT STARTED | — | — |
-| JR-232 | Specify Full app regression and security gate acceptance | 24 | NOT STARTED | — | — |
-| JR-233 | Reproduce Full app regression and security gate success | 24 | NOT STARTED | — | — |
-| JR-234 | Reject Full app regression and security gate invalid operation | 24 | NOT STARTED | — | — |
-| JR-235 | Close Full app regression and security gate verification | 24 | NOT STARTED | — | — |
-| JR-236 | Inventory Final evidence and next-session handoff | 24 | NOT STARTED | — | — |
-| JR-237 | Specify Final evidence and next-session handoff acceptance | 24 | NOT STARTED | — | — |
-| JR-238 | Reproduce Final evidence and next-session handoff success | 24 | NOT STARTED | — | — |
-| JR-239 | Reject Final evidence and next-session handoff invalid operation | 24 | NOT STARTED | — | — |
-| JR-240 | Close Final evidence and next-session handoff verification | 24 | NOT STARTED | — | — |
+| JR-221 | Inventory Real legacy evidence fixture | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-221) | 2026-11-30 |
+| JR-222 | Specify Real legacy evidence fixture acceptance | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-222) | 2026-11-30 |
+| JR-223 | Reproduce Real legacy evidence fixture success | 23 | IN REVIEW | [Step log](STEP-LOG.md#session-23-jr-223) | 2026-11-30 |
+| JR-224 | Reject Real legacy evidence fixture invalid operation | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-224) | 2026-11-30 |
+| JR-225 | Close Real legacy evidence fixture verification | 23 | IN REVIEW | [Step log](STEP-LOG.md#session-23-jr-225) | 2026-11-30 |
+| JR-226 | Inventory Identity and cross-tenant provenance | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-226) | 2026-11-30 |
+| JR-227 | Specify Identity and cross-tenant provenance acceptance | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-227) | 2026-11-30 |
+| JR-228 | Reproduce Identity and cross-tenant provenance success | 23 | IN REVIEW | [Step log](STEP-LOG.md#session-23-jr-228) | 2026-11-30 |
+| JR-229 | Reject Identity and cross-tenant provenance invalid operation | 23 | DONE | [Step log](STEP-LOG.md#session-23-jr-229) | 2026-11-30 |
+| JR-230 | Close Identity and cross-tenant provenance verification | 23 | IN REVIEW | [Step log](STEP-LOG.md#session-23-jr-230) | 2026-11-30 |
+| JR-231 | Inventory Full app regression and security gate | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-231) | 2026-11-30 |
+| JR-232 | Specify Full app regression and security gate acceptance | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-232) | 2026-11-30 |
+| JR-233 | Reproduce Full app regression and security gate success | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-233) | 2026-11-30 |
+| JR-234 | Reject Full app regression and security gate invalid operation | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-234) | 2026-11-30 |
+| JR-235 | Close Full app regression and security gate verification | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-235) | 2026-11-30 |
+| JR-236 | Inventory Final evidence and next-session handoff | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-236) | 2026-11-30 |
+| JR-237 | Specify Final evidence and next-session handoff acceptance | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-237) | 2026-11-30 |
+| JR-238 | Reproduce Final evidence and next-session handoff success | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-238) | 2026-11-30 |
+| JR-239 | Reject Final evidence and next-session handoff invalid operation | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-239) | 2026-11-30 |
+| JR-240 | Close Final evidence and next-session handoff verification | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-240) | 2026-11-30 |

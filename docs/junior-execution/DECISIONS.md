@@ -344,3 +344,21 @@ Keep build validation, deployment result, HTTPS reachability and live verificati
 ### DEC-2026-11-29-04 | JR-217 and JR-220 | Recovery and rollback acceptance
 
 Require a known-good prior source SHA and immutable backend and frontend artifact IDs, a paired database and attachment checkpoint with independently stored checksums, proof of restored evidence and authenticated reads, migration compatibility review, an isolated cutover rehearsal, and the deployment operator's written production approval. Preserve the current deployment and volumes until cutover is accepted. Missing or mismatched archives, destructive or unknown migration compatibility and missing approval keep production promotion held. Session 22 rehearses the previous-image path against disposable restored DB/media; an image derived from the same application payload with a separate fixture identity proves mechanics only. The PLogIt owner and deployment operator own the production artifacts, signed approval, recovery objectives, retention, access and fallback decision. Continue independent development with the Phase 11 PR draft.
+
+
+### DEC-2026-11-30-01 | JR-222 | Exact unversioned consumer compatibility
+
+Keep exporting the established unversioned JSON. Verify array-valued and nullable files as emitted by PLogIt. If JudgeIt still refuses nullable collections, the recommended compatibility change belongs to JudgeIt, with original raw evidence retained. JudgeIt owner approval is pending. Changing producer wire values needs separate PLogIt owner approval. A sanitized test dataset is suitable for isolated checks. Release use and evidence disclosure require the relevant app, privacy and operations approvals.
+
+
+### DEC-2026-11-30-02 | JR-227 | Scoped source provenance
+
+Retain source UUID, original file digest and distinct finding identity. Use the existing server-owned scope in isolated tests and preserve separate databases and one-way offline exchange. The JudgeIt owner and Privacy must approve trusted issuer/engagement binding, conflict visibility and raw evidence handling before operational use. No contract or permission change was approved.
+
+### DEC-2026-11-30-03 | JR-232 / JR-235 | Exact revision and fail-closed regression
+
+The existing workflow conditionally skips Maven or frontend steps if a manifest goes missing and permits a missing lint script. Require both manifest files and run every project command, including lint. Preserve the named dependencies, scans, branch restriction and production preflight. A release review requires the actual checkout SHA, run event and six validation job outcomes, plus command and result logs for Maven, npm lint/build/Vitest, isolated HTTP and scanners. Use push CI for direct checkout proof and record any PR merge SHA separately. Backend and frontend absence are hard failures. Builder Lead approved this workflow-only correction for the draft branch. Phase and production approval remain with the repository owner and deployment operator. [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds), consulted 2026-11-30 UTC.
+
+### DEC-2026-11-30-04 | JR-237–JR-240 | Final handoff and release state
+
+Keep the planning copies as references. The operational reviewer starts at the live controller, phase branch register and log, and final release handoff. Require the exact assignment or COMPLETE, per-JR result, named reviewers, source and run links, outstanding PRs, deployment observation and reproducible rollback pointer. A fresh reader should locate the next unassessed assigned step while preserving prior review debt. Missing production proof, missing approval for a contract change, or incomplete JudgeIt testing each hold release on their own. Builder Lead approved the documentation and disposable handoff test. The repository owner retains phase approval and authorized release requires the deployment operator, app owners and privacy sign-off as applicable.

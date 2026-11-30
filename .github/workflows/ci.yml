@@ -1,9 +1,7 @@
 # ============================================================
 # PLogIt - CI / DevSecOps pipeline.
 #
-# Designed to be GREEN from day one and light up progressively:
-#  - the backend / frontend jobs check whether their code exists in
-#    the first step; if not, the job exits cleanly (no failure).
+# Maven, frontend lint/build/tests, and security checks are mandatory.
 #  - Semgrep (SAST) and Trivy (source + built images) run on every push/PR.
 #    Fixable HIGH/CRITICAL findings are blocking; unfixed findings remain visible.
 #
@@ -41,24 +39,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - name: Check backend code exists
-        id: check
+      - name: Require backend manifest
         run: |
-          if [ -f "backend/pom.xml" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "Backend code found, continuing."
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "No backend/pom.xml yet, skipping backend job."
+          if [ ! -f backend/pom.xml ]; then
+            echo "::error file=backend/pom.xml::Required backend manifest is missing"
+            exit 1
           fi
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9
-        if: steps.check.outputs.exists == 'true'
         with:
           distribution: temurin
           java-version: "21"
           cache: maven
       - name: Build & test
-        if: steps.check.outputs.exists == 'true'
         working-directory: backend
         run: |
           java -version
@@ -66,7 +58,6 @@ jobs:
           mvn -B clean verify
 
       - name: Reject incompatible Java target in disposable fixture
-        if: steps.check.outputs.exists == 'true'
         run: |
           set -euo pipefail
           scratch="$(mktemp -d)"
@@ -84,46 +75,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - name: Check frontend code exists
-        id: check
+      - name: Require frontend manifest
         run: |
-          if [ -f "frontend/package.json" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "Frontend code found, continuing."
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "No frontend/package.json yet, skipping frontend job."
+          if [ ! -f frontend/package.json ]; then
+            echo "::error file=frontend/package.json::Required frontend manifest is missing"
+            exit 1
           fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        if: steps.check.outputs.exists == 'true'
         with:
           node-version: "22.23.4"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Record supported frontend runtime versions
-        if: steps.check.outputs.exists == 'true'
         run: |
           node --version
           npm --version
       - name: Install
-        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm ci
       - name: Lint
-        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
-        run: npm run lint --if-present
+        run: npm run lint
       - name: Build
-        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm run build
       - name: Test
-        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: npm test
 
       - name: Reject corrupt npm lockfile in disposable fixture
-        if: steps.check.outputs.exists == 'true'
         working-directory: frontend
         run: |
           set -euo pipefail

@@ -1274,3 +1274,111 @@ Next authorized increment is Session 22, JR-211–JR-220 on the same branch. Beg
 ## Session 22 closeout | 2026-11-29T14:17:45Z
 
 **READY WITH PROVISIONAL INTEGRATION** for independent Session 23. JR-212/213/214/217/219 DONE. JR-211/215/216/218/220 IN REVIEW. Last tested branch head `66b70e6b1070777c05dfe5408f5459222be333e9`. [Branch CI 46271708197](https://github.com/Edison3060/PLogIt/actions/runs/46271708197) and [stacked PR CI 46271713287](https://github.com/Edison3060/PLogIt/actions/runs/46271713287) passed backend, frontend, Compose health/TLS and restored-media checks, Semgrep, Trivy and proxy validation. CD skipped. The rehearsal used the current app payload with prior fixture IDs. Production host and current release lineage, previous production artifacts, owner/operator authorization and INT-001 remain open. [Phase 11 #36](https://github.com/Edison3060/PLogIt/pull/36) stays draft above unmerged #33. This new tracking-only checkpoint contains the closeout. Start Session 23 JR-221–JR-230 separately and stack `work/plogit-phase-12` on the latest verified Phase 11 checkpoint. No JR-221 work began. [Session 22 closeout](SESSION-22-EVIDENCE.md#session-22-closeout).
+
+
+### Session 23 after JR-221
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE. [Latest evidence](STEP-LOG.md#session-23-jr-221). Continue at JR-222. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-222
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE. [Latest evidence](STEP-LOG.md#session-23-jr-222). Continue at JR-223. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-223
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW. [Latest evidence](STEP-LOG.md#session-23-jr-223). Continue at JR-224. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-224
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE. [Latest evidence](STEP-LOG.md#session-23-jr-224). Continue at JR-225. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-225
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW. [Latest evidence](STEP-LOG.md#session-23-jr-225). Continue at JR-226. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-226
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE. [Latest evidence](STEP-LOG.md#session-23-jr-226). Continue at JR-227. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-227
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE. [Latest evidence](STEP-LOG.md#session-23-jr-227). Continue at JR-228. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-228
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE, JR-228 IN REVIEW. [Latest evidence](STEP-LOG.md#session-23-jr-228). Continue at JR-229. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-229
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE, JR-228 IN REVIEW, JR-229 DONE. [Latest evidence](STEP-LOG.md#session-23-jr-229). Continue at JR-230. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-230
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE, JR-228 IN REVIEW, JR-229 DONE, JR-230 IN REVIEW. [Latest evidence](STEP-LOG.md#session-23-jr-230). Reconcile CI and controller before starting any further work. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-230
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE, JR-228 IN REVIEW, JR-229 DONE, JR-230 IN REVIEW. [Latest evidence](STEP-LOG.md#session-23-jr-230). Reconcile CI and controller before starting any further work. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+
+### Session 23 after JR-230
+
+Phase 12 stacks on unmerged Phase 11 at `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` ([PR #36](https://github.com/Edison3060/PLogIt/pull/36)). JR-221 DONE, JR-222 DONE, JR-223 IN REVIEW, JR-224 DONE, JR-225 IN REVIEW, JR-226 DONE, JR-227 DONE, JR-228 IN REVIEW, JR-229 DONE, JR-230 IN REVIEW. [Latest evidence](STEP-LOG.md#session-23-jr-230). Reconcile CI and controller before starting any further work. INT-001, privacy and issuer binding, Phase 11 production evidence and release authority remain open.
+
+## Session 23 final handoff
+
+**READY WITH PROVISIONAL INTEGRATION** for Session 24, JR-231–JR-240, on `work/plogit-phase-12` above unmerged Phase 11 [#36](https://github.com/Edison3060/PLogIt/pull/36). JR-221/222/224/226/227/229 DONE. JR-223/225/228/230 IN REVIEW. All ten individual checkpoints are in [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). Latest reconciliation parent `320970461a466c75f9a0cfe4f24f88f9d0d4a76f`. [Push CI](https://github.com/Edison3060/PLogIt/actions/runs/46339316327) and [stacked PR CI](https://github.com/Edison3060/PLogIt/actions/runs/46339321888) passed the tested change at `954194f23c693fd9309aa179ab01cf36680841e0`, including 170 backend and 25 frontend tests, Compose, Semgrep, Trivy and proxy validation. Production CD skipped. The local direct-controller PostgreSQL replay preserved the PLogIt UUID and isolated source records. Nullable fields still reject. [Reproduction and limits](SESSION-23-EVIDENCE.md#session-23-closeout). Carry INT-001 and DEC-2026-11-30-01/02, Phase 11 production provenance and approvals, and remaining release gates. The controller owns the live assignment. Begin with JR-231 only in the next authorized session.
+
+### Session 24 after JR-231
+
+JR-231 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-231). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-232 specifies the evidence acceptance criteria.
+
+### Session 24 after JR-232
+
+JR-231 DONE, JR-232 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-232). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-233 applies the CI correction and starts an exact-revision run.
+
+### Session 24 after JR-233
+
+JR-231 DONE, JR-232 DONE, JR-233 IN PROGRESS. [Evidence](SESSION-24-EVIDENCE.md#jr-233). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). Wait for and inspect exact push CI. Keep the stacked PR draft.
+
+### Session 24 after JR-233
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-233). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-234 checks denial and release hold.
+
+### Session 24 after JR-234
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-234). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-235 reconciles success and denial and records rollback.
+
+### Session 24 after JR-235
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-235). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-236 inventories handoff and progress authority.
+
+### Session 24 after JR-236
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-236). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-237 records the required live handoff fields.
+
+### Session 24 after JR-237
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR-237 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-237). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-238 verifies that a fresh reader can resume JR-238 from the saved records.
+
+### Session 24 after JR-238
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR-237 DONE, JR-238 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-238). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-239 exercises missing release evidence against the written handoff.
+
+### Session 24 after JR-239
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR-237 DONE, JR-238 DONE, JR-239 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-239). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-240 runs both handoff cases and closes the numbered roadmap while retaining release holds.
+
+### Session 24 after JR-240
+
+JR-231 DONE, JR-232 DONE, JR-233 DONE, JR-234 DONE, JR-235 DONE, JR-236 DONE, JR-237 DONE, JR-238 DONE, JR-239 DONE, JR-240 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-240). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). All numbered assignments are assessed. Reconcile final head, then persist COMPLETE on the control branch. Keep release blocked pending external evidence and approval.
