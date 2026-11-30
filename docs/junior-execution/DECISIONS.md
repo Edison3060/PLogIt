@@ -349,3 +349,8 @@ Require a known-good prior source SHA and immutable backend and frontend artifac
 ### DEC-2026-11-30-01 | JR-222 | Exact unversioned consumer compatibility
 
 Keep exporting the established unversioned JSON. Verify array-valued and nullable files as emitted by PLogIt. If JudgeIt still refuses nullable collections, the recommended compatibility change belongs to JudgeIt, with original raw evidence retained. JudgeIt owner approval is pending. Changing producer wire values needs separate PLogIt owner approval. A sanitized test dataset is suitable for isolated checks. Release use and evidence disclosure require the relevant app, privacy and operations approvals.
+
+
+### DEC-2026-11-30-02 | JR-227 | Scoped source provenance
+
+Retain source UUID, original file digest and distinct finding identity. Use the existing server-owned scope in isolated tests and preserve separate databases and one-way offline exchange. The JudgeIt owner and Privacy must approve trusted issuer/engagement binding, conflict visibility and raw evidence handling before operational use. No contract or permission change was approved.

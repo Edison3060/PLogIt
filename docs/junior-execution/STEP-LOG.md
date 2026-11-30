@@ -1706,3 +1706,12 @@ Reviewed by the Builder Lead. Checkpoint parent `7c724f155ac99375362b72d2373e86e
 Entered IN PROGRESS. PLogIt `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` maps the stored UUID through ExportService.buildReportData to JsonReportStrategy without re-keying. JudgeIt `3017ee22db2e53ceadbc64c96f9dee4e5a284897` keeps source identity in ci_source_logs, immutable digests and batch links keyed by organization, client, engagement, issuer and source UUID. The V2 test schema (`cb4d9b8707192b48841bb46a3d30c58bb54fdfce`) has a distinct ci_findings key and scoped foreign keys from ci_finding_source_links. ImportRepository (`7f0d8d4bf7db2585a2cd40b5bcbe10f9a0befc9f`) imports evidence, and EvidenceController resolves detail after authorization. JudgeIt ImportUploadTest, ImportJournalHostileTest and ProvisionalDomainPersistenceTest cover the scoped adapter and provisional migrations. Deployed tenant binding is unverified. No code change for inventory. The respective app owners own each boundary.
 
 Reviewed by the Builder Lead. Checkpoint parent `ddd9a5ada04a4e0a9e73e1ea87db0d9f7d6218e5`.
+
+
+### Session 23 JR-227
+
+2026-11-30T02:07:57.595Z | DONE | Specify immutable scoped provenance acceptance
+
+Entered IN PROGRESS. The original PLogIt UUID and bytes-derived digest must survive the handoff. The JudgeIt source is scoped by server-resolved tenant, client, engagement, issuer and the original UUID. Import creates evidence rather than a finding. Any later audited finding uses its own UUID and scope, and any source link must use the matching composite key. Current JudgeIt adapters and test tables implement these controls in isolated verification. Production tenant and issuer binding require sign-off. The same bytes replayed under a different trusted scope currently return a generic scope conflict with no source IDs or evidence. A future digest privacy policy must account for the caller observing a conflict if they already possess the exact file.
+
+Reviewed by the Builder Lead. Checkpoint parent `7762bb64af1440acbae78b60ad09ddb52f816c11`.
