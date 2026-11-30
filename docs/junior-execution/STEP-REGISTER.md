@@ -241,7 +241,7 @@ Allowed statuses: `NOT STARTED`, `IN PROGRESS`, `IN REVIEW`, `BLOCKED`, `DONE`. 
 | JR-233 | Reproduce Full app regression and security gate success | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-233) | 2026-11-30 |
 | JR-234 | Reject Full app regression and security gate invalid operation | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-234) | 2026-11-30 |
 | JR-235 | Close Full app regression and security gate verification | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-235) | 2026-11-30 |
-| JR-236 | Inventory Final evidence and next-session handoff | 24 | NOT STARTED | — | — |
+| JR-236 | Inventory Final evidence and next-session handoff | 24 | DONE | [Session 24 evidence](SESSION-24-EVIDENCE.md#jr-236) | 2026-11-30 |
 | JR-237 | Specify Final evidence and next-session handoff acceptance | 24 | NOT STARTED | — | — |
 | JR-238 | Reproduce Final evidence and next-session handoff success | 24 | NOT STARTED | — | — |
 | JR-239 | Reject Final evidence and next-session handoff invalid operation | 24 | NOT STARTED | — | — |

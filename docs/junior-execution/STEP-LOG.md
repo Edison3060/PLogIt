@@ -1810,3 +1810,11 @@ Builder Lead reviewed this checkpoint. PR #37. Parent `50445f386bfa4c3a3b0de4818
 Entered IN PROGRESS. Builder Lead reviewed the workflow correction against the six required push jobs at `4d4f8b024dbce84786b8eb102e7774555cc060de`, the local absent-input fixture and the historical actual main failed-check denial. `git diff --check fcf8590 HEAD` passed. There are no runtime, persistence, authorization, evidence privacy or unversioned export changes. If needed, revert only the CI change on the phase branch and rerun mandatory validation before review. A passing build does not authorize deployment. Final-head CI, stacked phase and release approval remain required before promotion. DEC-2026-11-30-03 records reviewer scope.
 
 Builder Lead reviewed this checkpoint. PR #37. Parent `908b8126bb6d8bf1a19ea6146a947217711a0339`. JR-236 inventories handoff and progress authority.
+
+### Session 24 JR-236
+
+2026-11-30T18:12:26.982Z | DONE | Map live progress and historical planning references
+
+Entered IN PROGRESS. The mirrored `Project Info/HANDOFF.md` preserves July deployment and stack claims with a later rebaseline notice. `Project Info/08-junior-execution-roadmap/PROGRESS-TRACKER.md` is a template whose 12 rows still say NOT STARTED. On Phase 12 baseline `fcf8590639f57c947adf7b1e9bdae79aa1fab669` the canonical `STEP-REGISTER.md` contains all 240 original IDs and `STEP-LOG.md` and `SESSION-HANDOFF.md` own actual outcomes. The controller branch owns assignment. Phase 12 release state and rollback support are traceable to PR #37, the GitHub runs and `SESSION-22-EVIDENCE.md`. Builder Lead owns verification records. Maintainer and operator own phase and release decisions. Historic copies are preserved.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `712e9471be0c4e68700825682adc152201003b3a`. JR-237 records the required live handoff fields.
