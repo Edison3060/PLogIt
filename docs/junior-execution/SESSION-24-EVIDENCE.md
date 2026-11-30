@@ -19,3 +19,9 @@ DEC-2026-11-30-03 defines the gate evidence and approves a CI-only correction wi
 Require manifests and frontend lint in CI.
 
 The previous checkout could report green while required build or test steps were skipped. Made required manifests fail explicitly and made lint mandatory in `.github/workflows/ci.yml`. The commit starts branch CI with the full existing job set. Test outcome will be recorded after the run finishes.
+
+### JR-233 result
+
+Record passing exact revision regression.
+
+Exact [push CI 46481022211](https://github.com/Edison3060/PLogIt/actions/runs/46481022211) completed successfully at checkout `4d4f8b024dbce84786b8eb102e7774555cc060de`. `mvn -B clean verify` passed 170 tests, including 18 export tests, on Temurin 21.0.13.1 and PostgreSQL 16.16 with zero failures, errors or skips. `npm ci`, `npm run lint`, `npm run build` and `npm test` passed. Vitest reported 25 tests in seven files. All 6 required jobs succeeded. Semgrep reported zero findings. Trivy 0.76.1 passed the blocking source and both runtime-image scans. Proxy, isolated Compose HTTP registration/login, CSRF denials with stable engagement count, logout/replay, upload denial without rows or files, trusted HTTPS and paired recovery all passed. CD was skipped. The local npm sequence also exited 0 on Node 24.22.3 and npm 11.19.1 with 25 tests. Proof consists of CI job logs and synthetic server fixtures.
