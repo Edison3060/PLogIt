@@ -1826,3 +1826,11 @@ Builder Lead reviewed this checkpoint. PR #37. Parent `712e9471be0c4e68700825682
 Entered IN PROGRESS. Added `SESSION-24-RELEASE-HANDOFF.md` with branch/proposed PRs, tested evidence, deployment and rollback records, open decisions and an exact resume procedure. Verified GitHub status for PRs #20 through #37 and latest observed main push CI. The live step register distinguishes accepted JR evidence from phase and production approval. The handoff requires evidence from the deployment operator, app owners and Privacy before reconsidering blocked release. DEC-2026-11-30-04 records acceptance criteria.
 
 Builder Lead reviewed this checkpoint. PR #37. Parent `73220bf12d972afb87a697e9d55618f0b3ba9290`. JR-238 verifies that a fresh reader can resume JR-238 from the saved records.
+
+### Session 24 JR-238
+
+2026-11-30T18:13:01.924Z | DONE | Replay the written assignment in a fresh worktree
+
+Entered IN PROGRESS. From a detached fresh worktree of `b3b64c1c64d19ccc2d2f8a0b63337f1ebb1297f5`, ran `python3 docs/junior-execution/fixtures/session24_verify_handoff.py HandoffVerification.test_new_reader_resumes_first_unassessed_final_jr -v` under Python 3.12.14. The fresh reader found one ordered entry for each of 240 original JRs, resolved all linked local evidence paths, preserved earlier JR-223 review and matched JR-238 to the saved resume assignment. The additional interruption fixture retained an earlier review and found JR-238 IN PROGRESS before later unstarted steps. One test passed, exit 0. This simulates a new reader without using prior conversation.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `b3b64c1c64d19ccc2d2f8a0b63337f1ebb1297f5`. JR-239 exercises missing release evidence against the written handoff.

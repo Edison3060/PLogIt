@@ -1,6 +1,6 @@
 # PLogIt release review handoff
 
-**Resume assignment** JR-238
+**Resume assignment** JR-239
 
 The [controller](https://github.com/Edison3060/PLogIt/blob/control/session-state/docs/junior-execution/SESSION-CONTROL.md) selects the numbered session. The [step register](STEP-REGISTER.md) records every original JR, and the [step log](STEP-LOG.md) gives its checkpoint and evidence. Use the latest GitHub branch head for `work/plogit-phase-12`. Its draft [PR #37](https://github.com/Edison3060/PLogIt/pull/37) stacks on unmerged [PR #36](https://github.com/Edison3060/PLogIt/pull/36). [Session 24 evidence](SESSION-24-EVIDENCE.md) records the tested revision and limitations.
 
