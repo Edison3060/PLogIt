@@ -1778,3 +1778,11 @@ Builder Lead reviewed this checkpoint. PR #37. Parent `fcf8590639f57c947adf7b1e9
 Entered IN PROGRESS. DEC-2026-11-30-03 defines the gate evidence and approves a CI-only correction within the bounded session. The evidence input identifies the checkout SHA, workflow trigger, job names and conclusions, commands and redacted logs. The six validation jobs must pass and every required backend and frontend command must execute. Missing manifests or lint must fail. CD stays main-only with its existing dependencies and preflight. A failed, skipped or missing mandatory validation holds release. The maintainer owns approval of the phase candidate and the deployment operator owns production proof. On a validation branch CD is expected to be skipped.
 
 Builder Lead reviewed this checkpoint. PR #37. Parent `7f250cbf95c2642d3d5310a1c6db88717842ee23`. JR-233 applies the CI correction and starts an exact-revision run.
+
+### Session 24 JR-233
+
+2026-11-30T18:08:25.087Z | IN PROGRESS | Require manifests and frontend lint in CI
+
+Entered IN PROGRESS. The previous checkout could report green while required build or test steps were skipped. Made required manifests fail explicitly and made lint mandatory in `.github/workflows/ci.yml`. The commit starts branch CI with the full existing job set. Test outcome will be recorded after the run finishes.
+
+Builder Lead reviewed this checkpoint. PR #37. Parent `e3268f77adc9bda178b97e2028f4e841fb2b9c42`. Wait for and inspect exact push CI. Keep the stacked PR draft.

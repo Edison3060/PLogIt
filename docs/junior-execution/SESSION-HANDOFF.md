@@ -1346,3 +1346,7 @@ JR-231 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-231). Phase 12 is stacked on P
 ### Session 24 after JR-232
 
 JR-231 DONE, JR-232 DONE. [Evidence](SESSION-24-EVIDENCE.md#jr-232). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). JR-233 applies the CI correction and starts an exact-revision run.
+
+### Session 24 after JR-233
+
+JR-231 DONE, JR-232 DONE, JR-233 IN PROGRESS. [Evidence](SESSION-24-EVIDENCE.md#jr-233). Phase 12 is stacked on Phase 11 with [draft PR #37](https://github.com/Edison3060/PLogIt/pull/37). Wait for and inspect exact push CI. Keep the stacked PR draft.
