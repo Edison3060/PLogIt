@@ -2,7 +2,9 @@
 # PLogIt - CI / DevSecOps pipeline.
 #
 # Maven, frontend lint/build/tests, and security checks are mandatory.
-#  - Semgrep (SAST) and Trivy (source + built images) run on every push/PR.
+#  - Semgrep (SAST) and Trivy (source) run on every pull request and main push.
+#  - Runtime image builds, Trivy image scans, isolated Compose smoke and the
+#    paired recovery drill run on main (and manual dispatch) before CD.
 #    Fixable HIGH/CRITICAL findings are blocking; unfixed findings remain visible.
 #
 # Security notes:
@@ -17,14 +19,35 @@
 #    action owner, enabling supply-chain attacks (same root cause as the
 #    trivy-action compromise). SHAs verified via the GitHub API.
 #
-# Cadence: build -> test -> Semgrep -> Trivy.
+# Runner-time notes:
+#  - push runs only on main; branches are validated through their pull request,
+#    so a PR push no longer runs the whole pipeline twice (push + pull_request).
+#  - Documentation/planning/Markdown-only changes do not start CI; the executed
+#    docs/junior-execution/fixtures are still watched.
+#  - CD is skipped when a main commit only touches workflows/docs/planning/Markdown,
+#    so the production VPS is not rebuilt for non-application changes.
+#
+# Cadence: build -> test -> Semgrep -> Trivy -> (main) images -> Compose -> CD.
 # ============================================================
 name: CI
 
 on:
   push:
-    branches-ignore: [control/session-state]
+    branches: [main]
+    paths:
+      - '**'
+      - '!docs/**'
+      - 'docs/junior-execution/fixtures/**'
+      - '!planning/**'
+      - '!**/*.md'
   pull_request:
+    paths:
+      - '**'
+      - '!docs/**'
+      - 'docs/junior-execution/fixtures/**'
+      - '!planning/**'
+      - '!**/*.md'
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -33,16 +56,29 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  TRIVY_VERSION: "0.76.1"
+  TRIVY_CHECKSUMS_SHA256: 885debc41b570179e81af560e5f393a66be29b9ff8c52915674f3eb2304c535d
+
 jobs:
-  backend:
-    name: Backend - Maven build & tests
+  ci:
+    name: CI - build, tests, Semgrep, Trivy, proxy
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      deploy_needed: ${{ steps.deploy_check.outputs.needed }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - name: Require backend manifest
+        with:
+          fetch-depth: 2
+      - name: Require backend and frontend manifests
         run: |
           if [ ! -f backend/pom.xml ]; then
             echo "::error file=backend/pom.xml::Required backend manifest is missing"
+            exit 1
+          fi
+          if [ ! -f frontend/package.json ]; then
+            echo "::error file=frontend/package.json::Required frontend manifest is missing"
             exit 1
           fi
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9
@@ -50,7 +86,24 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Build & test
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # --error makes findings fail the build (blocking).
+      # --exclude .env.example: .env.example is a template with placeholder
+      # values (change-me-*), not real secrets. Scanning it produces only
+      # false positives from the p/secrets ruleset.
+      - name: Semgrep - SAST (pinned image)
+        run: |
+          docker run --rm --entrypoint /bin/sh -e HOME=/tmp -e SEMGREP_SEND_METRICS=off \
+            -v "$PWD:/src:ro" -w /src \
+            semgrep/semgrep:latest@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6 \
+            -c 'git config --global --add safe.directory /src && semgrep scan --config p/default --config p/owasp-top-ten --config p/secrets --exclude .env.example --error'
+
+      - name: Backend - Maven build & tests
         working-directory: backend
         run: |
           java -version
@@ -70,38 +123,15 @@ jobs:
           grep -Eiq 'release version 22 not supported|invalid target release.? 22' "$scratch/negative.log"
           test ! -f "$scratch/ToolchainProbe.class"
 
-  frontend:
-    name: Frontend - lint, build, test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - name: Require frontend manifest
-        run: |
-          if [ ! -f frontend/package.json ]; then
-            echo "::error file=frontend/package.json::Required frontend manifest is missing"
-            exit 1
-          fi
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: "22.23.4"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Record supported frontend runtime versions
+      - name: Frontend - install, lint, build, test
+        working-directory: frontend
         run: |
           node --version
           npm --version
-      - name: Install
-        working-directory: frontend
-        run: npm ci
-      - name: Lint
-        working-directory: frontend
-        run: npm run lint
-      - name: Build
-        working-directory: frontend
-        run: npm run build
-      - name: Test
-        working-directory: frontend
-        run: npm test
+          npm ci
+          npm run lint
+          npm run build
+          npm test
 
       - name: Reject corrupt npm lockfile in disposable fixture
         working-directory: frontend
@@ -118,34 +148,18 @@ jobs:
           grep -Eq 'EUSAGE|EJSONPARSE|existing package-lock.json' "$scratch/negative.log"
           test ! -d "$scratch/node_modules"
 
-  semgrep:
-    name: Semgrep - SAST
-    runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep:latest@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      # --error makes findings fail the build (blocking).
-      # --exclude .env.example: .env.example is a template with placeholder
-      # values (change-me-*), not real secrets. Scanning it produces only
-      # false positives from the p/secrets ruleset.
-      - run: semgrep scan --config p/default --config p/owasp-top-ten --config p/secrets --exclude .env.example --error
-
-  trivy:
-    name: Trivy - dependencies & secrets
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
       - name: Install pinned Trivy CLI
         run: |
           set -euo pipefail
-          version="0.76.1"
+          version="$TRIVY_VERSION"
           archive="trivy_${version}_Linux-64bit.tar.gz"
           checksums="trivy_${version}_checksums.txt"
           release="https://github.com/aquasecurity/trivy/releases/download/v${version}"
+          work="$(mktemp -d)"
+          cd "$work"
 
           curl -fsSL --retry 10 --retry-all-errors --retry-delay 5 --retry-max-time 180 --connect-timeout 15 --max-time 60 -o "$checksums" "$release/$checksums"
-          echo "885debc41b570179e81af560e5f393a66be29b9ff8c52915674f3eb2304c535d  $checksums" | sha256sum --check
+          echo "$TRIVY_CHECKSUMS_SHA256  $checksums" | sha256sum --check
 
           curl -fsSL --retry 10 --retry-all-errors --retry-delay 5 --retry-max-time 180 --connect-timeout 15 --max-time 60 -o "$archive" "$release/$archive"
           checksum_line="$(awk -v file="$archive" '$2 == file {print}' "$checksums")"
@@ -154,57 +168,26 @@ jobs:
 
           tar -xzf "$archive" trivy
           sudo install -m 0755 trivy /usr/local/bin/trivy
+          cd /
+          rm -rf "$work"
           trivy --version
           test "$(trivy --version | head -1)" = "Version: ${version}"
-      - name: Set up JDK (for Maven dependency resolution)
-        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9
-        with:
-          distribution: temurin
-          java-version: "21"
-          cache: maven
-      - name: Populate local Maven cache
-        working-directory: backend
-        run: mvn -B dependency:resolve -DskipTests || true
+
       # Review all HIGH/CRITICAL findings, including those without an upstream fix.
       # --ignore-unfixed is only used by the blocking check, not the report.
+      # Build outputs are skipped so the scan matches a clean checkout
+      # (lockfiles and pom.xml are still scanned; ~/.m2 is already populated).
       - name: Trivy filesystem findings (including unfixed)
-        run: trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 0 .
+        run: |
+          trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 0 \
+            --skip-dirs frontend/node_modules --skip-dirs frontend/dist --skip-dirs backend/target .
 
       - name: Trivy filesystem scan (block fixable findings)
-        run: trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed .
-
-      # Scan the FINAL runtime images, not just their source and dependencies.
-      # Match the build contexts used in docker-compose.yml.
-      - name: Build backend image
-        run: docker build -t plogit-backend:ci ./backend
-
-      - name: Build frontend image
-        run: docker build -t plogit-frontend:ci ./frontend
-
-      - name: Validate application image healthchecks
         run: |
-          test "$(docker image inspect plogit-backend:ci --format '{{json .Config.Healthcheck}}')" != "null"
-          test "$(docker image inspect plogit-frontend:ci --format '{{json .Config.Healthcheck}}')" != "null"
-          docker run --rm --entrypoint /bin/bash plogit-backend:ci -c 'test -x /bin/bash'
-          docker run --rm --entrypoint /bin/sh plogit-frontend:ci -c 'command -v wget'
-      - name: Trivy backend image findings (including unfixed)
-        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 0 plogit-backend:ci
+          trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed \
+            --skip-dirs frontend/node_modules --skip-dirs frontend/dist --skip-dirs backend/target .
 
-      - name: Trivy backend image scan (block fixable findings)
-        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed plogit-backend:ci
-
-      - name: Trivy frontend image findings (including unfixed)
-        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 0 plogit-frontend:ci
-
-      - name: Trivy frontend image scan (block fixable findings)
-        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed plogit-frontend:ci
-
-  proxy:
-    name: Production proxy - validate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - name: Validate Caddyfile
+      - name: Production proxy - validate Caddyfile
         run: |
           docker run --rm -e APP_DOMAIN=plogit.example.com -e ACME_EMAIL=admin@example.com \
             -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
@@ -236,9 +219,27 @@ jobs:
           '
           sh -n scripts/verify-https.sh
 
-  compose-smoke:
-    name: Compose - isolated full-stack health and failure probes
+      - name: Check whether production deploy is needed
+        id: deploy_check
+        if: github.ref == 'refs/heads/main'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          elif ! git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only HEAD^1 HEAD | grep -vqE '^(\.github/|docs/|planning/|[^/]+\.md$)'; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  images:
+    name: Images & Compose - scans, full-stack health and recovery (main only)
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       COMPOSE_PROJECT_NAME: plogit-ci-${{ github.run_id }}-${{ github.run_attempt }}
       POSTGRES_DB: plogit
@@ -250,6 +251,58 @@ jobs:
       SEED_USER_NAME: CI Test Leader
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Install pinned Trivy CLI
+        run: |
+          set -euo pipefail
+          version="$TRIVY_VERSION"
+          archive="trivy_${version}_Linux-64bit.tar.gz"
+          checksums="trivy_${version}_checksums.txt"
+          release="https://github.com/aquasecurity/trivy/releases/download/v${version}"
+          work="$(mktemp -d)"
+          cd "$work"
+
+          curl -fsSL --retry 10 --retry-all-errors --retry-delay 5 --retry-max-time 180 --connect-timeout 15 --max-time 60 -o "$checksums" "$release/$checksums"
+          echo "$TRIVY_CHECKSUMS_SHA256  $checksums" | sha256sum --check
+
+          curl -fsSL --retry 10 --retry-all-errors --retry-delay 5 --retry-max-time 180 --connect-timeout 15 --max-time 60 -o "$archive" "$release/$archive"
+          checksum_line="$(awk -v file="$archive" '$2 == file {print}' "$checksums")"
+          test -n "$checksum_line"
+          printf '%s\n' "$checksum_line" | sha256sum --check
+
+          tar -xzf "$archive" trivy
+          sudo install -m 0755 trivy /usr/local/bin/trivy
+          cd /
+          rm -rf "$work"
+          trivy --version
+          test "$(trivy --version | head -1)" = "Version: ${version}"
+
+      # Scan the FINAL runtime images, not just their source and dependencies.
+      # Match the build contexts used in docker-compose.yml.
+      - name: Build backend image
+        run: docker build -t plogit-backend:ci ./backend
+
+      - name: Build frontend image
+        run: docker build -t plogit-frontend:ci ./frontend
+
+      - name: Validate application image healthchecks
+        run: |
+          test "$(docker image inspect plogit-backend:ci --format '{{json .Config.Healthcheck}}')" != "null"
+          test "$(docker image inspect plogit-frontend:ci --format '{{json .Config.Healthcheck}}')" != "null"
+          docker run --rm --entrypoint /bin/bash plogit-backend:ci -c 'test -x /bin/bash'
+          docker run --rm --entrypoint /bin/sh plogit-frontend:ci -c 'command -v wget'
+      - name: Trivy backend image findings (including unfixed)
+        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 0 plogit-backend:ci
+
+      - name: Trivy backend image scan (block fixable findings)
+        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed plogit-backend:ci
+
+      - name: Trivy frontend image findings (including unfixed)
+        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 0 plogit-frontend:ci
+
+      - name: Trivy frontend image scan (block fixable findings)
+        run: trivy image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed plogit-frontend:ci
+
+      # Compose rebuilds from the same contexts and reuses the layer cache above.
       - name: Start isolated development stack and verify liveness and persistence
         run: bash scripts/ci-compose-smoke.sh
       - name: Verify isolated HTTPS health, source parity and denial
@@ -262,9 +315,9 @@ jobs:
 
   deploy:
     name: CD - Deploy to Production
-    needs: [backend, frontend, semgrep, trivy, proxy, compose-smoke]
+    needs: [ci, images]
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.ci.outputs.deploy_needed == 'true'
     steps:
       - name: Require trusted SSH host fingerprint
         env:
