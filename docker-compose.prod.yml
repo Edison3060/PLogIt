@@ -2,16 +2,20 @@
 services:
   db:
     ports: !override []
+    mem_limit: 192m
 
   backend:
     environment:
       SPRING_PROFILES_ACTIVE: prod
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65.0 -Xms64m -Xmx384m"
     ports: !override
       - "127.0.0.1:8090:8080"
+    mem_limit: 512m
 
   frontend:
     ports: !override
       - "127.0.0.1:8081:80"
+    mem_limit: 64m
 
   caddy:
     profiles: ["tls"]

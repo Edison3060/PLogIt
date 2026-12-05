@@ -4,18 +4,25 @@ import io.muzoo.ssc.plogit.domain.AuditLog;
 import io.muzoo.ssc.plogit.domain.Engagement;
 import io.muzoo.ssc.plogit.domain.EngagementRole;
 import io.muzoo.ssc.plogit.domain.LogEntry;
+import io.muzoo.ssc.plogit.domain.ReviewAction;
 import io.muzoo.ssc.plogit.domain.ReviewState;
 import io.muzoo.ssc.plogit.domain.User;
+import io.muzoo.ssc.plogit.service.LogReviewService;
+import io.muzoo.ssc.plogit.service.MembershipService;
 import io.muzoo.ssc.plogit.support.IntegrationTestBase;
 import io.muzoo.ssc.plogit.support.PostgresTestConfig;
-import io.muzoo.ssc.plogit.service.MembershipService;
+import io.muzoo.ssc.plogit.web.dto.TransitionRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.test.web.servlet.MvcResult;
 
+import java.sql.SQLException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -27,6 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -36,6 +44,15 @@ class AuditLogIntegrationTest extends IntegrationTestBase {
 
     @Autowired
     private MembershipService membershipService;
+
+    @Autowired
+    private LogReviewService logReviewService;
+
+    @Autowired
+    private TransactionTemplate transactionTemplate;
+
+    @Autowired
+    private JdbcTemplate jdbc;
 
     private List<AuditLog> auditFor(Engagement engagement) {
         return auditLogRepository.findByEngagementId(String.valueOf(engagement.getId()), 200);
@@ -371,6 +388,133 @@ class AuditLogIntegrationTest extends IntegrationTestBase {
             membershipService.transferLeadership(stale, leader, member.getId()));
 
         assertTrue(auditFor(engagement).isEmpty());
+    }
+
+    @Test
+    void rolledBackApprovalLeavesSubmittedStateAndNoAudit() {
+        User leader = createUser("leader@test.local");
+        Engagement engagement = createEngagement(leader);
+        LogEntry log = createLog(engagement, leader, ReviewState.SUBMITTED);
+
+        transactionTemplate.executeWithoutResult(status -> {
+            assertEquals(ReviewState.APPROVED, logReviewService.transition(
+                log.getId(), new TransitionRequest(ReviewAction.APPROVE, null), leader
+            ).reviewState());
+            logRepository.flush();
+            status.setRollbackOnly();
+        });
+
+        assertEquals(ReviewState.SUBMITTED, logRepository.findById(log.getId()).orElseThrow().getReviewState());
+        assertTrue(auditFor(engagement).isEmpty());
+    }
+    @Test
+    void rejectedAuditWriteRollsBackLeadershipTransfer() throws Exception {
+        User leader = createUser("leader@test.local");
+        User member = createUser("member@test.local");
+        Engagement engagement = createEngagement(leader);
+        addMember(engagement, member, EngagementRole.MEMBER);
+        String transferUri = "/api/engagements/" + engagement.getId() + "/transfer-leadership";
+
+        rejectAuditWrites();
+        try {
+            mockMvc.perform(post(transferUri).with(asUser(leader)).with(csrf())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"newLeaderId\":" + member.getId() + "}"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.message").value("Something went wrong"))
+                .andExpect(this::assertAuditConstraintRejected);
+        } finally {
+            allowAuditWrites();
+        }
+
+        Engagement reloaded = engagementRepository.findById(engagement.getId()).orElseThrow();
+        assertEquals(leader.getId(), jdbc.queryForObject(
+            "SELECT leader_id FROM engagements WHERE id = ?", Long.class, engagement.getId()));
+        assertEquals(engagement.getVersion(), reloaded.getVersion());
+        assertEquals(EngagementRole.LEADER, memberRepository.findByEngagementAndUser(engagement, leader)
+            .orElseThrow().getRole());
+        assertEquals(EngagementRole.MEMBER, memberRepository.findByEngagementAndUser(engagement, member)
+            .orElseThrow().getRole());
+        assertEquals(0, auditLogRepository.count());
+    }
+
+    @Test
+    void rejectedAuditWriteRollsBackReviewApproval() throws Exception {
+        User leader = createUser("leader@test.local");
+        Engagement engagement = createEngagement(leader);
+        LogEntry log = createLog(engagement, leader, ReviewState.SUBMITTED);
+
+        rejectAuditWrites();
+        try {
+            mockMvc.perform(post(logUri(log.getId()) + "/transition").with(asUser(leader)).with(csrf())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                        {"action":"APPROVE"}
+                        """))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.message").value("Something went wrong"))
+                .andExpect(this::assertAuditConstraintRejected);
+        } finally {
+            allowAuditWrites();
+        }
+
+        assertUnchangedReview(log);
+        assertEquals(0, auditLogRepository.count());
+    }
+
+    @Test
+    void rejectedAggregateAuditWriteRollsBackEveryExportedLogAndAudit() throws Exception {
+        User leader = createUser("leader@test.local");
+        Engagement engagement = createEngagement(leader);
+        LogEntry first = createLog(engagement, leader, ReviewState.APPROVED);
+        LogEntry second = createLog(engagement, leader, ReviewState.APPROVED);
+
+        rejectAuditWrites();
+        try {
+            mockMvc.perform(post("/api/engagements/" + engagement.getId() + "/export")
+                    .with(asUser(leader)).with(csrf())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                        {"format":"JSON"}
+                        """))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.message").value("Something went wrong"))
+                .andExpect(header().doesNotExist("Content-Disposition"))
+                .andExpect(this::assertAuditConstraintRejected);
+        } finally {
+            allowAuditWrites();
+        }
+
+        assertUnchangedReview(first);
+        assertUnchangedReview(second);
+        assertEquals(0, auditLogRepository.count());
+    }
+
+    private void assertUnchangedReview(LogEntry original) {
+        LogEntry reloaded = logRepository.findById(original.getId()).orElseThrow();
+        assertEquals(original.getReviewState(), reloaded.getReviewState());
+        assertEquals(original.getVersion(), reloaded.getVersion());
+    }
+
+    private void assertAuditConstraintRejected(MvcResult result) {
+        Throwable cause = result.getResolvedException();
+        while (cause != null && !(cause instanceof SQLException)) {
+            cause = cause.getCause();
+        }
+        assertTrue(cause instanceof SQLException, "Expected the database to reject the audit write");
+        assertEquals("23514", ((SQLException) cause).getSQLState());
+        assertTrue(cause.getMessage().contains("test_reject_audit"));
+    }
+
+    private void rejectAuditWrites() {
+        jdbc.execute("""
+            ALTER TABLE audit_log ADD CONSTRAINT test_reject_audit
+            CHECK (action NOT IN ('TRANSFER_LEADERSHIP', 'APPROVE', 'EXPORT_ENGAGEMENT'))
+            """);
+    }
+
+    private void allowAuditWrites() {
+        jdbc.execute("ALTER TABLE audit_log DROP CONSTRAINT test_reject_audit");
     }
 
 }
