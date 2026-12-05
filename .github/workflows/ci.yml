@@ -23,7 +23,7 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches-ignore: [control/session-state]
   pull_request:
 
 concurrency:
@@ -283,6 +283,7 @@ jobs:
           username: ${{ secrets.PROD_USERNAME }}
           key: ${{ secrets.PROD_SSH_KEY }}
           fingerprint: ${{ secrets.PROD_SSH_HOST_FINGERPRINT }}
+          command_timeout: 20m
           envs: DEPLOY_SHA
           script: |
             set -eu
