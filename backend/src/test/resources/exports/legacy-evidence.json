@@ -10,7 +10,7 @@
     "displayName" : "Synthetic Lead",
     "role" : "LEADER"
   } ],
-  "inScopeTargets" : null,
+  "inScopeTargets" : [ ],
   "allowedHours" : null,
   "allowedTechniques" : null,
   "forbiddenTechniques" : null,
@@ -30,7 +30,7 @@
     "toolUsed" : null,
     "outcome" : "IN_PROGRESS",
     "reviewState" : "APPROVED",
-    "tags" : null,
+    "tags" : [ ],
     "codeBlock" : null,
     "codeLanguage" : null,
     "attachmentFilenames" : [ "sample.png" ]
