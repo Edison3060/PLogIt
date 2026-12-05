@@ -30,6 +30,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -243,6 +244,36 @@ class ExportIntegrationTest extends IntegrationTestBase {
         assertEquals("Synthetic_Engagement-evidence.json", output.filename());
         try (InputStream fixture = getClass().getResourceAsStream("/exports/legacy-evidence.json")) {
             assertEquals(jsonMapper.readTree(fixture), jsonMapper.readTree(output.content()));
+        }
+    }
+
+    @Test
+    void jsonExportGuaranteesJudgeItCompatibleArrayFieldsAndIds() throws Exception {
+        User leader = createUser("judgeit-compat@test.local");
+        Engagement engagement = createEngagement(leader);
+        LogEntry approved = createLog(engagement, leader, ReviewState.APPROVED);
+
+        JsonNode report = jsonResponse(requestExport(engagement, leader, "{\"format\":\"JSON\"}"));
+        assertFalse(report.has("schemaVersion"));
+        assertTrue(report.path("engagementId").asLong() > 0);
+        assertFalse(report.path("engagementName").asText().isBlank());
+        Instant.parse(report.path("exportedAt").asText());
+        assertTrue(report.path("members").isArray());
+        assertTrue(report.path("inScopeTargets").isArray());
+        assertTrue(report.path("inScopeTargets").isEmpty());
+        assertTrue(report.path("logs").isArray());
+        assertEquals(1, report.path("logs").size());
+
+        JsonNode logNode = report.path("logs").get(0);
+        assertEquals(approved.getId(), UUID.fromString(logNode.path("id").asText()));
+        Instant.parse(logNode.path("createdAt").asText());
+        assertTrue(List.of("APPROVED", "EXPORTED").contains(logNode.path("reviewState").asText()));
+        assertTrue(logNode.path("tags").isArray());
+        assertTrue(logNode.path("tags").isEmpty());
+        assertTrue(logNode.path("attachmentFilenames").isArray());
+        assertTrue(logNode.path("attachmentFilenames").isEmpty());
+        for (String unsupported : List.of("attachmentBytes", "attachmentHashes", "contentHash", "evidenceManifest")) {
+            assertFalse(logNode.has(unsupported), unsupported);
         }
     }
 

@@ -100,3 +100,9 @@ PLogIt phase baseline `d6fa5fcf9339fa34326af66ef9ea2c79d332a75e` and JudgeIt `30
 ### Session 24 closeout | INT-001 remains PROVISIONAL
 
 PLogIt regression verified the unchanged legacy producer with all 18 export tests in [exact branch CI](https://github.com/Edison3060/PLogIt/actions/runs/46481022211). Session 23 remains the evidence source for exact array-valued bytes and scoped JudgeIt direct-controller replay. JR-223/225/228/230 remain IN REVIEW. No new protected consumer HTTP or nullable acceptance was demonstrated in Session 24. JudgeIt and Privacy must reconcile nullable arrays, approved issuer and engagement binding, conflict visibility and raw evidence handling. DEC-2026-11-30-01/02 and [Session 23 evidence](SESSION-23-EVIDENCE.md) remain applicable.
+
+### Production readiness update (2026-12-05) | INT-001
+
+- `JsonReportStrategy` now normalizes unset `inScopeTargets`, `tags`, `members`, and `images` (`attachmentFilenames`) to empty JSON arrays (`[]`) instead of `null` (commit `adaaa26`), eliminating the producer-side `INVALID_TARGETS` / `INVALID_TAGS` mismatch with JudgeIt while keeping the unversioned legacy evidence contract intact.
+- Automated regression coverage added in `ExportIntegrationTest.jsonExportGuaranteesJudgeItCompatibleArrayFieldsAndIds()`.
+- `INT-001` remains **PROVISIONAL** until live end-to-end verification against the productionized JudgeIt HTTP importer (handling dotted/underscored filenames, `application/json`, and `APPROVED`→`EXPORTED` re-exports) completes.

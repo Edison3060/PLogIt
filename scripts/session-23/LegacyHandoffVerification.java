@@ -92,13 +92,17 @@ public class LegacyHandoffVerification {
     }
 
     public static void main(String[] args) throws Exception {
-        byte[] legacy = export(null, null, "Synthetic activity", false);
-        byte[] nullTags = export(List.of("example.invalid"), null, "Synthetic activity", false);
+        byte[] normalizedUnset = export(null, null, "Synthetic activity", false);
         byte[] compatible = export(List.of("example.invalid"), List.of("synthetic"), "Synthetic activity", false);
         byte[] changed = export(List.of("example.invalid"), List.of("synthetic"), "Changed synthetic activity", false);
         Path fixtures = Path.of(args[1]);
-        require(Arrays.equals(legacy, Files.readAllBytes(fixtures.resolve("producer-nullable.json"))),
-                "nullable producer fixture drift");
+        byte[] historicalNullable = Files.readAllBytes(fixtures.resolve("producer-nullable.json"));
+        byte[] historicalNullTags = new String(historicalNullable, java.nio.charset.StandardCharsets.UTF_8)
+                .replace("\"inScopeTargets\" : null", "\"inScopeTargets\" : [ \"example.invalid\" ]")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        String normalizedText = new String(normalizedUnset, java.nio.charset.StandardCharsets.UTF_8);
+        require(normalizedText.contains("\"inScopeTargets\" : [ ]") && normalizedText.contains("\"tags\" : [ ]"),
+                "unset producer collections were not serialized as empty arrays");
         require(Arrays.equals(compatible, Files.readAllBytes(fixtures.resolve("producer-compatible.json"))),
                 "array-valued producer fixture drift");
         String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(compatible));
@@ -126,8 +130,8 @@ public class LegacyHandoffVerification {
         var evidence = new EvidenceController(guard, repository);
         var emptyInput = counts(db);
 
-        denied("INVALID_TARGETS", () -> upload(controller, a, legacy));
-        denied("INVALID_TAGS", () -> upload(controller, a, nullTags));
+        denied("INVALID_TARGETS", () -> upload(controller, a, historicalNullable));
+        denied("INVALID_TAGS", () -> upload(controller, a, historicalNullTags));
         denied("INVALID_JSON", () -> upload(controller, a, Arrays.copyOf(compatible, compatible.length - 10)));
         denied("DUPLICATE_LOG_ID", () -> upload(controller, a,
                 export(List.of("example.invalid"), List.of("synthetic"), "Synthetic activity", true)));
@@ -182,6 +186,10 @@ public class LegacyHandoffVerification {
         require(db.queryForObject("SELECT source_log_id FROM ci_finding_source_links WHERE finding_id=?",
                 UUID.class, finding).equals(SOURCE),
                 "link did not retain the producer UUID");
+        var c = seed(db, sessions, gate, principals);
+        var normalizedReceipt = upload(controller, c, normalizedUnset);
+        require(normalizedReceipt.counts().newSourceLogs() == 1,
+                "normalized unset producer export failed JudgeIt import");
         System.out.println("EXPLICIT_TEST_SCHEMA_FINDING_LINK_RETAINS_DISTINCT_IDS");
     }
 }
