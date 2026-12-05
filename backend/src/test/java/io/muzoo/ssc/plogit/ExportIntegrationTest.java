@@ -113,7 +113,8 @@ class ExportIntegrationTest extends IntegrationTestBase {
         assertEquals(List.of(approved.getId().toString(), exported.getId().toString()), exportedIds(repeated));
         assertEquals("EXPORTED", repeated.path("logs").get(0).path("reviewState").asText());
         assertEquals("EXPORTED", repeated.path("logs").get(1).path("reviewState").asText());
-        assertTrue(repeated.path("logs").get(1).path("tags").isNull());
+        assertTrue(repeated.path("logs").get(1).path("tags").isArray());
+        assertTrue(repeated.path("logs").get(1).path("tags").isEmpty());
         assertEquals(ReviewState.DRAFT, persistedState(draft));
         assertEquals(ReviewState.SUBMITTED, persistedState(submitted));
         assertEquals(ReviewState.EXPORTED, persistedState(approved));
@@ -227,6 +228,8 @@ class ExportIntegrationTest extends IntegrationTestBase {
 
         JsonNode report = jsonResponse(requestExport(engagement, leader, "{\"format\":\"JSON\"}"));
         assertEquals(1, report.path("totalLogCount").asInt());
+        assertTrue(report.path("inScopeTargets").isArray());
+        assertTrue(report.path("inScopeTargets").isEmpty());
         assertTrue(report.path("logs").isArray());
         assertTrue(report.path("logs").isEmpty());
         assertEquals(ReviewState.SUBMITTED, persistedState(submitted));

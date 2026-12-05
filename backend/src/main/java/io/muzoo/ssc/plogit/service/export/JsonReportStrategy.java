@@ -36,8 +36,8 @@ public class JsonReportStrategy implements ReportStrategy {
             data.startDate(),
             data.dueDate(),
             data.leaderName(),
-            data.members(),
-            data.inScopeTargets(),
+            data.members() == null ? List.of() : data.members(),
+            data.inScopeTargets() == null ? List.of() : data.inScopeTargets(),
             data.allowedHours(),
             data.allowedTechniques(),
             data.forbiddenTechniques(),
@@ -70,10 +70,10 @@ public class JsonReportStrategy implements ReportStrategy {
             log.toolUsed(),
             log.outcome(),
             log.reviewState(),
-            log.tags(),
+            log.tags() == null ? List.of() : log.tags(),
             log.codeBlock(),
             log.codeLanguage(),
-            log.images().stream().map(EngagementReportData.ImageAttachment::filename).toList()
+            log.images() == null ? List.of() : log.images().stream().map(EngagementReportData.ImageAttachment::filename).toList()
         );
     }
 
